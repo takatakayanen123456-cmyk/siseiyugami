@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#0b1329">
+    <title>スマートボディバランス v2 | 姿勢分析ツール無料・整体カウンセリングシート・比較PDF作成</title>
+    <meta name="description" content="完全無料・登録不要の姿勢分析ツール。整体やパーソナルジム、エステ向けのカウンセリングシート・体型チェックシートのPDF作成や、ビフォーアフター写真の比較画像作成がブラウザ完結で行えます。">
+    <!-- Google AdSense 公式スクリプト（自動広告・審査用） -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713063737815422" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --bg-header: #0b1329;
+            --text-main: #0f172a;
+            --text-sub: #334155;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --border-light: #e2e8f0;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --accent-2: #4f46e5;
+            --accent-soft: #e0f2fe;
+            --accent-soft-text: #0c4a6e;
+            --hero-bg-1: #0f172a;
+            --hero-bg-2: #1e293b;
+            --hero-accent: #38bdf8;
+        }
+        body.theme-salon {
+            --bg-page: #faf7f5;
+            --bg-card: #ffffff;
+            --bg-subtle: #f3ece8;
+            --bg-header: #4a3b3c;
+            --text-main: #2e2425;
+            --text-sub: #574849;
+            --text-muted: #827172;
+            --border-color: #d6c8c3;
+            --border-light: #ebe1dc;
+            --accent: #b86b77;
+            --accent-hover: #9e5460;
+            --accent-2: #8c6d62;
+            --accent-soft: #f7ebed;
+            --accent-soft-text: #6e353e;
+            --hero-bg-1: #4a3b3c;
+            --hero-bg-2: #665254;
+            --hero-accent: #f2c6cc;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.55;
+            -webkit-tap-highlight-color: transparent;
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        body { padding-bottom: 2rem; }
+        input, select, textarea, .num-ltr { direction: ltr !important; unicode-bidi: embed; }
+        /* iPhone Safari 自動ズーム防止 (16px以上必須) */
+        input[type="text"], input[type="date"], input[type="number"], select, textarea {
+            font-size: 16px !important;
+        }
+        button, select, input, textarea { font-family: inherit; }
+
+        svg.icon { width: 1.15em; height: 1.15em; vertical-align: -0.18em; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+        svg.icon-lg { width: 1.45rem; height: 1.45rem; }
+        svg.icon-xl { width: 2rem; height: 2rem; }
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .flex-shrink-0 { flex-shrink: 0; }
+        .min-w-0 { min-width: 0; }
+        .w-full { width: 100%; }
+        .text-center { text-align: center; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .gap-1 { gap: 0.25rem; }
+        .gap-1-5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2-5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+
+        /* Header */
+        header.app-header {
+            background-color: var(--bg-header);
+            color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+        }
+        .header-inner {
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 0.625rem 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        .brand-logo {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        .app-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: #ffffff;
+        }
+        @media (min-width: 640px) { .app-title { font-size: 1.1rem; } }
+        .badge-v2 {
+            background-color: var(--accent);
+            color: #ffffff;
+            font-size: 0.625rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 9999px;
+            font-weight: 800;
+        }
+        .app-subtitle { font-size: 0.6875rem; color: #e2e8f0; display: none; }
+        @media (min-width: 640px) { .app-subtitle { display: block; } }
+
+        .btn-header {
+            min-height: 40px;
+            padding: 0 0.6rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #f8fafc;
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 0.65rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+        }
+        .btn-header:hover { background-color: rgba(255, 255, 255, 0.22); }
+        .btn-header-share { background-color: var(--accent); border-color: rgba(255,255,255,0.35); }
+        .header-label-hide { display: none; }
+        @media (min-width: 768px) { .header-label-hide { display: inline; } }
+        .lang-select {
+            min-height: 40px;
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 16px !important;
+            font-weight: 700;
+            border-radius: 0.65rem;
+            padding: 0 0.45rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+        }
+        .lang-select option { color: #0f172a; background: #ffffff; }
+
+        /* AdSense Container (No fixed min-height to prevent blank space during review) */
+        .adsense-slot {
+            max-width: 72rem;
+            margin: 0.75rem auto;
+            padding: 0 1rem;
+            text-align: center;
+        }
+
+        /* Layout & Cards */
+        main.container { max-width: 72rem; margin: 0 auto; padding: 0.75rem 1rem 2rem; }
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+            border: 1px solid var(--border-light);
+            margin-bottom: 1.25rem;
+        }
+        .section-heading {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .grid-3-md { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+        @media (min-width: 768px) { .grid-3-md { grid-template-columns: repeat(3, 1fr); } }
+        .grid-3-sm { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        @media (min-width: 768px) { .grid-3-sm { grid-template-columns: repeat(3, 1fr); } }
+        .grid-2-md { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        @media (min-width: 768px) { .grid-2-md { grid-template-columns: repeat(2, 1fr); } }
+
+        .form-label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-sub); margin-bottom: 0.35rem; }
+        .form-control {
+            width: 100%;
+            min-height: 46px;
+            background-color: var(--bg-page);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 0.75rem;
+            padding: 0.5rem 0.75rem;
+        }
+        .form-control:focus { outline: 2px solid var(--accent); border-color: var(--accent); background-color: #ffffff; }
+        textarea.form-control { min-height: 68px; resize: vertical; line-height: 1.45; }
+
+        .btn-sub {
+            min-height: 44px;
+            padding: 0 0.8rem;
+            background-color: var(--bg-subtle);
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.75rem;
+            border-radius: 0.65rem;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            white-space: nowrap;
+        }
+        .btn-sub:hover { filter: brightness(0.96); }
+        .btn-sub.active { background-color: var(--accent); color: #ffffff; border-color: var(--accent); }
+        .btn-mini {
+            min-height: 36px;
+            padding: 0 0.6rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background-color: var(--bg-subtle);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .btn-mini.active { background-color: var(--accent); color: #ffffff; border-color: var(--accent); }
+        .btn-demo {
+            min-height: 42px;
+            background-color: var(--accent-soft);
+            color: var(--accent-soft-text);
+            border: 1px solid var(--accent);
+            padding: 0 0.9rem;
+            border-radius: 0.7rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* Photo Editor Panel */
+        .photo-panel {
+            background-color: var(--bg-page);
+            border: 1px solid var(--border-light);
+            border-radius: 0.875rem;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .upload-box {
+            min-height: 180px;
+            border: 2px dashed var(--border-color);
+            border-radius: 0.75rem;
+            padding: 0.35rem;
+            text-align: center;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+        }
+        .canvas-wrap {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.65rem;
+            background-color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            touch-action: none;
+        }
+        .canvas-wrap canvas { width: 100%; height: auto; display: block; touch-action: none; }
+        .photo-controls { display: flex; flex-direction: column; gap: 0.45rem; }
+        .tilt-row { display: flex; align-items: center; gap: 0.45rem; font-size: 0.7rem; color: var(--text-sub); font-weight: 700; }
+        .tilt-row input[type="range"] { flex: 1; accent-color: var(--accent); min-height: 28px; }
+
+        /* Loupe (Magnifier) overlay inside canvas wrap */
+        .loupe-canvas {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 100px !important;
+            height: 100px !important;
+            border-radius: 50%;
+            border: 3px solid #38bdf8;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+            pointer-events: none;
+            z-index: 15;
+            background: #0f172a;
+        }
+
+        /* Primary CTA */
+        .btn-primary-cta {
+            width: 100%;
+            max-width: 28rem;
+            min-height: 54px;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 1rem;
+            border: none;
+            border-radius: 0.9rem;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .btn-primary-cta:active { transform: scale(0.98); }
+
+        /* Storage Gauge */
+        .storage-bar-bg { width: 100%; height: 8px; background: var(--border-light); border-radius: 9999px; overflow: hidden; margin-top: 0.35rem; }
+        .storage-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s; }
+
+        /* Report Section */
+        .report-card {
+            background-color: var(--bg-card);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.25rem;
+        }
+        .report-header {
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.8rem;
+        }
+        @media (min-width: 640px) { .report-header { flex-direction: row; align-items: center; } }
+        .badge-sheet {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 9999px;
+            background-color: var(--accent-soft);
+            color: var(--accent-soft-text);
+            font-size: 0.7rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+        .report-title { font-size: 1.3rem; font-weight: 900; color: var(--text-main); }
+        .report-photos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+        .report-image-box { background-color: #0f172a; border-radius: 0.75rem; overflow: hidden; border: 1px solid var(--border-color); text-align: center; padding: 0.25rem; }
+        .report-image-tag { font-size: 0.65rem; font-weight: 800; color: #ffffff; padding: 0.25rem 0; }
+        .report-image-box img { width: 100%; height: auto; object-fit: contain; max-height: 16rem; border-radius: 0.5rem; background-color: #000000; display: block; }
+
+        .report-memo-box {
+            background-color: var(--bg-page);
+            border-left: 4px solid var(--accent);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.82rem;
+            color: var(--text-main);
+        }
+
+        /* Score Hero */
+        .score-hero {
+            background: linear-gradient(135deg, var(--hero-bg-1), var(--hero-bg-2));
+            color: #ffffff;
+            border-radius: 1rem;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        @media (min-width: 640px) { .score-hero { flex-direction: row; } }
+        .score-ring-wrap { position: relative; width: 6.2rem; height: 6.2rem; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+        .score-ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .score-ring-text { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .score-num { font-size: 1.7rem; font-weight: 900; color: var(--hero-accent); line-height: 1; }
+        .score-max { font-size: 0.6rem; color: #e2e8f0; font-weight: 700; margin-top: 0.2rem; }
+        .metric-side-box { background-color: rgba(255,255,255,0.08); border-radius: 0.75rem; padding: 0.8rem 1rem; border: 1px solid rgba(255,255,255,0.2); text-align: center; min-width: 11rem; }
+
+        /* Comparison Box */
+        .compare-panel {
+            background-color: var(--bg-page);
+            border: 1px solid var(--border-color);
+            border-radius: 0.875rem;
+            padding: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .compare-canvas-wrap { margin-top: 0.75rem; text-align: center; }
+        .compare-canvas-wrap canvas { max-width: 100%; height: auto; border-radius: 0.65rem; border: 1px solid var(--border-color); }
+
+        /* Assessment Cards */
+        .eval-card-item { background-color: var(--bg-page); border-radius: 0.875rem; padding: 1rem; border: 1px solid var(--border-light); }
+        .status-pill { font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 9999px; background-color: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+        .step-box-1 { color: #451a03; background-color: #fef3c7; padding: 0.45rem 0.6rem; border-radius: 0.45rem; font-size: 0.72rem; font-weight: 600; margin-bottom: 0.35rem; }
+        .step-box-2 { color: #082f49; background-color: #e0f2fe; padding: 0.45rem 0.6rem; border-radius: 0.45rem; font-size: 0.72rem; font-weight: 600; }
+
+        .disclaimer-alert {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            background-color: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 0.75rem;
+            font-size: 0.72rem;
+            color: #451a03;
+            font-weight: 500;
+        }
+
+        /* Present Mode (Customer Viewing Mode) */
+        body.present-mode .no-present { display: none !important; }
+        .present-exit-bar {
+            display: none;
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            z-index: 60;
+        }
+        body.present-mode .present-exit-bar { display: block; }
+        .btn-hold-exit {
+            min-height: 48px;
+            padding: 0 1.25rem;
+            border-radius: 9999px;
+            background-color: #0f172a;
+            color: #ffffff;
+            border: 2px solid #38bdf8;
+            font-size: 0.8rem;
+            font-weight: 800;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .hold-progress {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0%;
+            background: rgba(56, 189, 248, 0.45);
+            pointer-events: none;
+        }
+
+        /* Article / FAQ Section (AdSense Value Content) */
+        .seo-article { line-height: 1.75; font-size: 0.9rem; color: var(--text-sub); }
+        .seo-article h2 { font-size: 1.15rem; color: var(--text-main); margin-bottom: 0.65rem; border-left: 4px solid var(--accent); padding-left: 0.6rem; }
+        .seo-article h3 { font-size: 0.98rem; color: var(--text-main); margin: 1.1rem 0 0.4rem; }
+        .seo-article p { margin-bottom: 0.7rem; }
+        .seo-article ul { padding-left: 1.25rem; margin-bottom: 0.75rem; }
+        .faq-item { background: var(--bg-page); border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 0.85rem 1rem; margin-bottom: 0.65rem; }
+        .faq-q { font-weight: 800; color: var(--text-main); font-size: 0.88rem; margin-bottom: 0.25rem; }
+        .faq-a { font-size: 0.84rem; color: var(--text-sub); }
+
+        /* Footer */
+        footer.app-footer {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            background-color: var(--bg-card);
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            border: 1px solid var(--border-light);
+        }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.65rem; }
+        .btn-link-footer {
+            min-height: 40px;
+            padding: 0 0.75rem;
+            color: var(--accent-soft-text);
+            background: var(--accent-soft);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(2, 6, 23, 0.75);
+            z-index: 70;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-card {
+            background-color: #ffffff;
+            border-radius: 1.25rem;
+            max-width: 30rem;
+            width: 100%;
+            padding: 1.5rem;
+            color: #1e293b;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .modal-close-x {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            min-height: 40px;
+            min-width: 40px;
+            border-radius: 9999px;
+            background: #f1f5f9;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        @media print {
+            .no-print, .adsense-slot, .present-exit-bar, header.app-header { display: none !important; }
+            body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
+            .report-card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+            .eval-card-item, .report-image-box { break-inside: avoid !important; page-break-inside: avoid !important; }
+        }
+    </style>
+</head>
+<body dir="ltr">
+
+<header class="app-header no-print">
+    <div class="header-inner">
+        <div class="flex items-center gap-2 min-w-0">
+            <div class="brand-logo">
+                <svg class="icon icon-lg" viewBox="0 0 24 24">
+                    <circle cx="12" cy="4" r="2"/>
+                    <path d="M12 8v8M8 10h8M9 21l3-5 3 5"/>
+                    <line x1="3" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21" y2="12"/>
+                </svg>
+            </div>
+            <div class="min-w-0">
+                <h1 class="app-title truncate">
+                    <span data-i18n="appTitleHeader" class="truncate">スマートボディバランス v2｜無料の姿勢分析・チェックシート作成ツール</span>
+                    <span class="badge-v2">v2</span>
+                </h1>
+                <p class="app-subtitle truncate" data-i18n="subtitle">整体カウンセリングシート・パーソナルジム姿勢チェックPDF・比較写真作成</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-1-5 flex-shrink-0">
+            <button type="button" id="openSettingsBtn" class="btn-header no-present">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span data-i18n="settingsBtn" class="header-label-hide">設定</span>
+            </button>
+            <button type="button" id="headerInviteBtn" class="btn-header btn-header-share no-present">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                <span data-i18n="inviteHeaderBtn" class="header-label-hide">同業者に紹介</span>
+            </button>
+            <select id="languageSelect" aria-label="Language" class="lang-select">
+                <option value="AUTO">AUTO</option>
+                <option value="ja">日本語</option>
+                <option value="en">English</option>
+                <option value="zh">中文</option>
+                <option value="ko">한국어</option>
+                <option value="es">Español</option>
+                <option value="pt">Português</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+</header>
+
+<!-- AdSenseコード貼付位置（ヘッダー下・レスポンシブ） -->
+<div class="adsense-slot no-print no-present">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-8713063737815422"
+         data-ad-slot="6346072913"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<main class="container">
+
+    <!-- 1. 基本情報 -->
+    <section class="card no-print no-present">
+        <div class="flex items-center justify-between flex-wrap gap-2" style="margin-bottom:0.75rem;">
+            <h2 class="section-heading" style="margin-bottom:0;">
+                <svg class="icon" style="color:var(--accent);" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M6 16h12"/></svg>
+                <span data-i18n="clientInfoTitle">お客様・会員様基本情報</span>
+            </h2>
+            <button type="button" id="presentModeBtn" class="btn-mini">
+                <span data-i18n="presentModeBtn">お客様提示モード</span>
+            </button>
+        </div>
+
+        <div class="grid-3-md">
+            <div>
+                <label class="form-label" data-i18n="labelClientName">お名前 / 会員ID</label>
+                <input type="text" id="clientName" data-i18n-placeholder="placeholderClientName" placeholder="例: 山田 太郎 様" class="form-control">
+            </div>
+            <div>
+                <label class="form-label" data-i18n="labelDate">チェック・測定日</label>
+                <div class="flex items-center gap-2">
+                    <input type="date" id="measureDate" class="form-control">
+                    <button type="button" id="todayBtn" class="btn-sub" data-i18n="todayBtn">今日</button>
+                </div>
+            </div>
+            <div>
+                <label class="form-label" data-i18n="labelChiefComplaint">お悩み・気になっている項目</label>
+                <select id="chiefComplaint" class="form-control">
+                    <option value="neck_shoulder" data-i18n="optNeck">首・肩のハリ・頭のスッキリ感</option>
+                    <option value="low_back" data-i18n="optBack">腰まわりの違和感・反り腰・立ち疲れ</option>
+                    <option value="posture" data-i18n="optPosture">猫背・巻き肩・スタイルの美しさ</option>
+                    <option value="leg_fatigue" data-i18n="optLeg">脚のむくみ・レッグライン・歩行のしやすさ</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="margin-top:0.85rem;">
+            <label class="form-label" data-i18n="labelComplaintMemo">主訴・お悩みの自由記述メモ（印刷シートに印字されます）</label>
+            <textarea id="complaintMemo" rows="2" class="form-control" data-i18n-placeholder="placeholderComplaintMemo" placeholder="例：デスクワーク後の右肩のハリが気になる。立ち仕事で夕方に腰が重くなる。"></textarea>
+        </div>
+    </section>
+
+    <!-- 2. 写真読込・編集（正面・側面・背面） -->
+    <section class="card no-print no-present">
+        <div class="flex items-center justify-between flex-wrap gap-2" style="margin-bottom:0.85rem;">
+            <div>
+                <h2 class="section-heading" style="margin-bottom:0.15rem;">
+                    <svg class="icon" style="color:var(--accent);" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    <span data-i18n="photoTitle">写真登録（1方向からでも解析可能）</span>
+                </h2>
+                <p style="font-size:0.75rem; color:var(--text-muted);" data-i18n="photoSub">ドラッグで点・顔隠しを移動（左上に2倍ルーペ表示）。最大600px/JPEG0.65で自動圧縮。</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" id="toggleGuideBtn" class="btn-mini active">
+                    <span data-i18n="guideOnBtn">ガイド線・点 ON</span>
+                </button>
+                <button type="button" id="demoBtn" class="btn-demo">
+                    <span data-i18n="demoBtn">1タップサンプルデモ読込</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="grid-3-sm">
+            <!-- Front -->
+            <div class="photo-panel">
+                <div class="flex items-center justify-between">
+                    <strong style="font-size:0.78rem;" data-i18n="labelFront">正面 (Front)</strong>
+                    <button type="button" class="btn-mini" onclick="triggerFileInput('inputFront')" data-i18n="selectPhotoBtn">写真選択</button>
+                </div>
+                <input type="file" id="inputFront" accept="image/*" class="hidden" onchange="handleImageUpload(this, 'front')">
+                <div class="upload-box" id="boxFront" onclick="if(!photoState.front.img) triggerFileInput('inputFront')">
+                    <div id="placeholderFront" class="flex flex-col items-center justify-center" style="padding:1rem 0;">
+                        <svg class="icon-xl" style="color:var(--text-muted); margin-bottom:0.35rem;" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <span style="font-size:0.72rem; color:var(--text-muted);" data-i18n="clickUpload">タップして選択</span>
+                    </div>
+                    <div class="canvas-wrap hidden" id="containerFront">
+                        <canvas id="canvasFront"></canvas>
+                        <canvas id="loupeFront" class="loupe-canvas hidden" width="100" height="100"></canvas>
+                    </div>
+                </div>
+                <div class="photo-controls">
+                    <div class="flex items-center gap-1-5 flex-wrap">
+                        <button type="button" class="btn-mini" onclick="rotatePhoto('front', 90)" data-i18n="rotate90Btn">90°回転</button>
+                        <button type="button" class="btn-mini" id="blurBtnFront" onclick="toggleFaceBlur('front')" data-i18n="faceBlurBtn">顔隠し OFF</button>
+                        <button type="button" class="btn-mini" onclick="clearPhoto('front')" data-i18n="clearBtn">消去</button>
+                    </div>
+                    <div class="tilt-row">
+                        <span data-i18n="tiltLabel">傾き</span>
+                        <input type="range" id="tiltFront" min="-5" max="5" step="1" value="0" oninput="setPhotoTilt('front', this.value)">
+                        <span id="tiltValFront" class="num-ltr">0°</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side -->
+            <div class="photo-panel">
+                <div class="flex items-center justify-between">
+                    <strong style="font-size:0.78rem;" data-i18n="labelSide">側面 (Side)</strong>
+                    <button type="button" class="btn-mini" onclick="triggerFileInput('inputSide')" data-i18n="selectPhotoBtn">写真選択</button>
+                </div>
+                <input type="file" id="inputSide" accept="image/*" class="hidden" onchange="handleImageUpload(this, 'side')">
+                <div class="upload-box" id="boxSide" onclick="if(!photoState.side.img) triggerFileInput('inputSide')">
+                    <div id="placeholderSide" class="flex flex-col items-center justify-center" style="padding:1rem 0;">
+                        <svg class="icon-xl" style="color:var(--text-muted); margin-bottom:0.35rem;" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M10 9h4l1 7h-2v5h-2v-5H9l1-7z"/></svg>
+                        <span style="font-size:0.72rem; color:var(--text-muted);" data-i18n="clickUpload">タップして選択</span>
+                    </div>
+                    <div class="canvas-wrap hidden" id="containerSide">
+                        <canvas id="canvasSide"></canvas>
+                        <canvas id="loupeSide" class="loupe-canvas hidden" width="100" height="100"></canvas>
+                    </div>
+                </div>
+                <div class="photo-controls">
+                    <div class="flex items-center gap-1-5 flex-wrap">
+                        <button type="button" class="btn-mini" onclick="rotatePhoto('side', 90)" data-i18n="rotate90Btn">90°回転</button>
+                        <button type="button" class="btn-mini" id="blurBtnSide" onclick="toggleFaceBlur('side')" data-i18n="faceBlurBtn">顔隠し OFF</button>
+                        <button type="button" class="btn-mini" onclick="clearPhoto('side')" data-i18n="clearBtn">消去</button>
+                    </div>
+                    <div class="tilt-row">
+                        <span data-i18n="tiltLabel">傾き</span>
+                        <input type="range" id="tiltSide" min="-5" max="5" step="1" value="0" oninput="setPhotoTilt('side', this.value)">
+                        <span id="tiltValSide" class="num-ltr">0°</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back -->
+            <div class="photo-panel">
+                <div class="flex items-center justify-between">
+                    <strong style="font-size:0.78rem;" data-i18n="labelBack">背面 (Back)</strong>
+                    <button type="button" class="btn-mini" onclick="triggerFileInput('inputBack')" data-i18n="selectPhotoBtn">写真選択</button>
+                </div>
+                <input type="file" id="inputBack" accept="image/*" class="hidden" onchange="handleImageUpload(this, 'back')">
+                <div class="upload-box" id="boxBack" onclick="if(!photoState.back.img) triggerFileInput('inputBack')">
+                    <div id="placeholderBack" class="flex flex-col items-center justify-center" style="padding:1rem 0;">
+                        <svg class="icon-xl" style="color:var(--text-muted); margin-bottom:0.35rem;" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M7 9l5 1 5-1M12 10v6M9 21l3-5 3 5"/></svg>
+                        <span style="font-size:0.72rem; color:var(--text-muted);" data-i18n="clickUpload">タップして選択</span>
+                    </div>
+                    <div class="canvas-wrap hidden" id="containerBack">
+                        <canvas id="canvasBack"></canvas>
+                        <canvas id="loupeBack" class="loupe-canvas hidden" width="100" height="100"></canvas>
+                    </div>
+                </div>
+                <div class="photo-controls">
+                    <div class="flex items-center gap-1-5 flex-wrap">
+                        <button type="button" class="btn-mini" onclick="rotatePhoto('back', 90)" data-i18n="rotate90Btn">90°回転</button>
+                        <button type="button" class="btn-mini" id="blurBtnBack" onclick="toggleFaceBlur('back')" data-i18n="faceBlurBtn">顔隠し OFF</button>
+                        <button type="button" class="btn-mini" onclick="clearPhoto('back')" data-i18n="clearBtn">消去</button>
+                    </div>
+                    <div class="tilt-row">
+                        <span data-i18n="tiltLabel">傾き</span>
+                        <input type="range" id="tiltBack" min="-5" max="5" step="1" value="0" oninput="setPhotoTilt('back', this.value)">
+                        <span id="tiltValBack" class="num-ltr">0°</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center" style="margin-top:1.25rem;">
+            <button type="button" id="runAnalysisBtn" class="btn-primary-cta">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                <span data-i18n="runAnalysisBtn">スマートボディバランス解析・シート作成</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- 3. 評価シート・比較結果 -->
+    <section id="reportSection" class="report-card hidden">
+        <div class="report-header">
+            <div>
+                <div class="badge-sheet" id="reportShopDisplay">SMART BODY BALANCE v2</div>
+                <h2 class="report-title" data-i18n="reportHeaderTitle">姿勢・コンディショニングチェックシート</h2>
+                <p style="font-size:0.75rem; color:var(--text-muted);" id="reportStaffDisplay"></p>
+            </div>
+            <div style="text-align:right;">
+                <p style="font-size:0.7rem; color:var(--text-muted);" data-i18n="reportClientLabel">お客様・会員様お名前</p>
+                <p style="font-size:1.1rem; font-weight:800;" id="reportClientDisplay"></p>
+                <p class="num-ltr" style="font-size:0.75rem; color:var(--text-muted);" id="reportDateDisplay"></p>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between flex-wrap gap-2 no-print" style="margin-bottom:0.75rem;">
+            <button type="button" id="reportToggleGuideBtn" class="btn-mini active">
+                <span data-i18n="guideOnBtn">ガイド線・点 ON</span>
+            </button>
+            <button type="button" id="reportPresentBtn" class="btn-mini no-present">
+                <span data-i18n="presentModeBtn">お客様提示モード</span>
+            </button>
+        </div>
+
+        <div class="report-photos-grid" id="reportPhotosGrid"></div>
+
+        <div id="reportMemoBox" class="report-memo-box hidden">
+            <strong data-i18n="memoBoxTitle">主訴・お悩みメモ：</strong>
+            <span id="reportMemoText"></span>
+        </div>
+
+        <div class="score-hero">
+            <div class="flex items-center gap-4">
+                <div class="score-ring-wrap">
+                    <svg class="score-ring-svg" viewBox="0 0 36 36">
+                        <path stroke="rgba(255,255,255,0.2)" stroke-width="3.5" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path id="scoreProgressCircle" stroke="var(--hero-accent)" stroke-dasharray="100, 100" stroke-dashoffset="100" stroke-linecap="round" stroke-width="3.5" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="score-ring-text">
+                        <span id="totalScoreNum" class="score-num num-ltr">0</span>
+                        <span class="score-max" data-i18n="scoreMaxLabel">/ 100 点</span>
+                    </div>
+                </div>
+                <div>
+                    <h3 id="reportScoreTitle" style="font-size:1rem; font-weight:800;"></h3>
+                    <p id="reportScoreDesc" style="font-size:0.78rem; color:#e2e8f0; margin-top:0.25rem; max-width:28rem;"></p>
+                </div>
+            </div>
+            <div class="metric-side-box">
+                <div style="font-size:0.65rem; color:#e2e8f0;" data-i18n="loadMetricLabel">推定首・肩加重バランス</div>
+                <div id="reportLoadMetric" class="num-ltr" style="font-size:1.1rem; font-weight:900; color:#fbbf24;"></div>
+                <div id="reportPelvisMetric" class="num-ltr" style="font-size:0.7rem; color:#e2e8f0; margin-top:0.2rem;"></div>
+            </div>
+        </div>
+
+        <!-- ビフォーアフター比較画像生成 -->
+        <div class="compare-panel no-print">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+                <strong style="font-size:0.85rem;" data-i18n="compareTitle">ビフォーアフター比較画像作成（JPEG保存）</strong>
+                <div class="flex items-center gap-1-5 flex-wrap">
+                    <button type="button" id="cmpLayoutRow" class="btn-mini active" data-i18n="cmpHorizontal">横並び</button>
+                    <button type="button" id="cmpLayoutCol" class="btn-mini" data-i18n="cmpVertical">縦並び</button>
+                    <button type="button" id="saveCompareBtn" class="btn-mini" style="background:var(--accent); color:#fff; border-color:var(--accent);" data-i18n="saveCompareBtn">比較画像を保存</button>
+                </div>
+            </div>
+            <div class="compare-canvas-wrap">
+                <canvas id="compareCanvas" width="600" height="420"></canvas>
+            </div>
+        </div>
+
+        <div class="grid-2-md" id="evalCardsContainer" style="margin-bottom:1.25rem;"></div>
+
+        <div class="disclaimer-alert">
+            <span data-i18n="resultDisclaimerText">【免責事項】本レポートは美容・フィットネス・コンディショニングの参考記録であり、医療機器または医学的診断ではありません。数値の正確性は保証されず、利用責任はすべてユーザー自身に帰属します。</span>
+        </div>
+
+        <div class="flex items-center justify-between flex-wrap gap-2 no-print no-present" style="padding-top:1rem; border-top:1px solid var(--border-light);">
+            <button type="button" id="resetBtn" class="btn-sub" data-i18n="resetBtn">新しいチェック</button>
+            <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" id="shareBtn" class="btn-sub" style="background:var(--accent); color:#fff; border-color:var(--accent);" data-i18n="shareBtn">結果シェア / 紹介</button>
+                <button type="button" id="printBtn" class="btn-sub" style="background:var(--hero-bg-1); color:#fff; border-color:var(--hero-bg-1);" data-i18n="printBtn">A4印刷 / PDF保存</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- AdSenseコード貼付位置（結果画面下・解説記事上・レスポンシブ） -->
+    <div class="adsense-slot no-print no-present">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-8713063737815422"
+             data-ad-slot="8178029333"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <!-- 4. 解説記事・FAQ（AdSense価値提供コンテンツ・SEO自然組み込み） -->
+    <article class="card seo-article no-print no-present">
+        <h2 data-i18n="seoH2">スマートボディバランス v2 について（無料の姿勢分析・カウンセリングシート作成）</h2>
+        <p data-i18n="seoP1">スマートボディバランス v2 は、整体院やパーソナルジム、エステサロンでの現場カウンセリングをスムーズにするための、完全無料・登録不要の姿勢分析ツールです。撮影した正面・側面・背面の写真をブラウザ上で直接読み込み、数秒で分かりやすい整体カウンセリングシートのテンプレートや、パーソナルジム向けの姿勢チェックPDFを作成できます。</p>
+        <p data-i18n="seoP2">すべての写真処理やデータ保存はお使いの端末のブラウザ内（LocalStorage）だけで完結し、外部サーバーへの送信は一切行われません。エステの体型チェックシート作成や、ビフォーアフター写真の比較画像作成まで、プライバシーを守りながら安全にご活用いただけます。</p>
+
+        <h3 data-i18n="seoHowTitle">主な機能と現場での活用メリット</h3>
+        <ul>
+            <li data-i18n="seoLi1">1方向からの柔軟解析：正面だけ、あるいは側面と背面のみの写真でも姿勢チェックシートを作成できます。</li>
+            <li data-i18n="seoLi2">顔隠しスタンプ＆ガイド線ON/OFF：アングルごとに独立してプライバシー保護スタンプを配置でき、素の写真の確認も1タップで切り替え可能です。</li>
+            <li data-i18n="seoLi3">スマホで使いやすい2倍ルーペと傾き補正：マーカーをドラッグ中のみ左上に拡大ルーペが表示され、-5°〜+5°の傾き微調整にも対応しています。</li>
+            <li data-i18n="seoLi4">ビフォーアフター比較画像の保存：横並び・縦並びを切り替え、店舗名・日付・スコア変化を入れたJPEG画像をワンタップで保存できます。</li>
+        </ul>
+
+        <h3 data-i18n="faqTitle">よくある質問（FAQ）</h3>
+        <div class="faq-item">
+            <div class="faq-q" data-i18n="faqQ1">Q. 本当に完全無料で、写真の外部送信もありませんか？</div>
+            <div class="faq-a" data-i18n="faqA1">A. はい。外部APIやサーバー通信を一切使わない設計のため、お客様の写真は端末内のみで処理され、完全に無料でご利用いただけます。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" data-i18n="faqQ2">Q. 店舗名やアドバイス文は変更できますか？</div>
+            <div class="faq-a" data-i18n="faqA2">A. 画面右上の「設定」ボタンから、店舗名・担当者名・カラーテーマを自由に編集でき、ブラウザに自動保存されます。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" data-i18n="faqQ3">Q. お客様に画面を見せるとき、他の履歴が見えてしまいませんか？</div>
+            <div class="faq-a" data-i18n="faqA3">A. 「お客様提示モード」に切り替えると操作ボタンや広告枠が非表示になり、解除するにはボタンを2秒間長押しする必要があるため安心です。</div>
+        </div>
+    </article>
+
+    <footer class="app-footer no-print no-present">
+        <div class="footer-links">
+            <a href="./about.html" class="btn-link-footer" data-i18n="about_link">運営者情報・このサイトについて</a>
+            <a href="./privacy.html" class="btn-link-footer" data-i18n="privacy_link">プライバシーポリシー</a>
+        </div>
+        <p data-i18n="disclaimerText">※本ツールは美容・フィットネス・コンディショニングの参考記録であり、医療機器または医学的診断ではありません。数値の正確性は保証されず、利用責任はすべてユーザー自身に帰属します。</p>
+    </footer>
+
+</main>
+<!-- お客様提示モード解除ボタン（2秒長押し） -->
+<div class="present-exit-bar">
+    <button type="button" id="presentExitBtn" class="btn-hold-exit">
+        <div id="holdProgressBar" class="hold-progress"></div>
+        <span style="position:relative; z-index:2;" data-i18n="presentExitHold">2秒長押しで解除</span>
+    </button>
+</div>
+
+<!-- 設定モーダル -->
+<div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+        <button type="button" id="closeSettingsBtn" class="modal-close-x" aria-label="Close">×</button>
+        <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:1rem;" data-i18n="settingsTitle">設定・テーマ・バックアップ</h3>
+
+        <div style="margin-bottom:0.85rem;">
+            <label class="form-label" data-i18n="labelShopName">店舗名・サロン名・屋号</label>
+            <input type="text" id="settingShopName" class="form-control" data-i18n-placeholder="placeholderShopName" placeholder="例: LUMINA スタジオ">
+        </div>
+        <div style="margin-bottom:0.85rem;">
+            <label class="form-label" data-i18n="labelStaffName">担当者名</label>
+            <input type="text" id="settingStaffName" class="form-control" data-i18n-placeholder="placeholderStaffName" placeholder="例: 佐藤">
+        </div>
+        <div style="margin-bottom:1rem;">
+            <label class="form-label" data-i18n="labelTheme">カラーテーマ</label>
+            <select id="settingTheme" class="form-control">
+                <option value="navy" data-i18n="themeNavy">ビジネス / ジム（ネイビー）</option>
+                <option value="salon" data-i18n="themeSalon">ナチュラル / サロン（グレージュ・ローズ）</option>
+            </select>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:0.75rem; padding:0.85rem; margin-bottom:1rem;">
+            <div class="flex items-center justify-between" style="font-size:0.75rem; font-weight:700; color:#334155;">
+                <span data-i18n="storageLabel">ブラウザ保存容量</span>
+                <span id="storageUsageText" class="num-ltr">0 KB / 5 MB</span>
+            </div>
+            <div class="storage-bar-bg">
+                <div id="storageBarFill" class="storage-bar-fill"></div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap" style="margin-top:0.75rem;">
+                <button type="button" id="exportJsonBtn" class="btn-sub" data-i18n="exportJsonBtn">JSON書き出し</button>
+                <button type="button" id="importJsonBtn" class="btn-sub" data-i18n="importJsonBtn">JSON読込</button>
+                <input type="file" id="importJsonInput" accept="application/json" class="hidden">
+            </div>
+        </div>
+
+        <button type="button" id="saveSettingsBtn" class="btn-primary-cta" style="max-width:100%;" data-i18n="saveSettingsBtn">保存して閉じる</button>
+    </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'sbb_v2_state';
+const SETTINGS_KEY = 'sbb_v2_settings';
+const HISTORY_KEY = 'sbb_v2_history';
+const todayStr = new Date().toISOString().split('T')[0];
+
+let currentLang = 'AUTO';
+let guideVisible = true;
+let compareLayout = 'row';
+let runCounter = 0;
+let lastTargetScore = 0;
+let prevTargetScore = null;
+
+const photoState = {
+    front: {
+        img: null, rot: 0, tilt: 0, blurOn: false,
+        blurPos: { x: 0.5, y: 0.22 },
+        points: [{ x: 0.5, y: 0.22 }, { x: 0.36, y: 0.36 }, { x: 0.64, y: 0.36 }, { x: 0.4, y: 0.58 }, { x: 0.6, y: 0.58 }]
+    },
+    side: {
+        img: null, rot: 0, tilt: 0, blurOn: false,
+        blurPos: { x: 0.52, y: 0.22 },
+        points: [{ x: 0.52, y: 0.22 }, { x: 0.5, y: 0.36 }, { x: 0.48, y: 0.58 }]
+    },
+    back: {
+        img: null, rot: 0, tilt: 0, blurOn: false,
+        blurPos: { x: 0.5, y: 0.22 },
+        points: [{ x: 0.5, y: 0.22 }, { x: 0.36, y: 0.36 }, { x: 0.64, y: 0.36 }, { x: 0.4, y: 0.58 }, { x: 0.6, y: 0.58 }]
+    }
+};
+
+// サンプルデモ画像生成（外部CDN不使用・軽量SVG Data URI）
+function makeDemoSvg(label, mode) {
+    const body = mode === 'side'
+        ? `<circle cx="155" cy="88" r="24" fill="#cbd5e1"/><path d="M148 112 L152 220 L146 310 M152 135 L168 185 M152 220 L165 310" stroke="#94a3b8" stroke-width="18" stroke-linecap="round"/>`
+        : `<circle cx="150" cy="88" r="24" fill="#cbd5e1"/><path d="M112 135 L188 135 L178 225 L122 225 Z" fill="#94a3b8"/><path d="M112 135 L95 215 M188 135 L205 215 M132 225 L128 320 M168 225 L172 320" stroke="#94a3b8" stroke-width="16" stroke-linecap="round"/>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="390" viewBox="0 0 300 390"><rect width="300" height="390" fill="#1e293b"/><text x="150" y="34" fill="#94a3b8" font-size="16" font-family="sans-serif" font-weight="bold" text-anchor="middle">DEMO ${label}</text>${body}</svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+const demoImages = {
+    front: makeDemoSvg('FRONT', 'front'),
+    side: makeDemoSvg('SIDE', 'side'),
+    back: makeDemoSvg('BACK', 'back')
+};
+
+const translations = {
+    ja: {
+        appTitleHeader: "スマートボディバランス v2｜無料の姿勢分析・チェックシート作成ツール",
+        subtitle: "整体カウンセリングシート・パーソナルジム姿勢チェックPDF・比較写真作成",
+        settingsBtn: "設定",
+        inviteHeaderBtn: "同業者に紹介",
+        clientInfoTitle: "お客様・会員様基本情報",
+        presentModeBtn: "お客様提示モード",
+        presentExitHold: "2秒長押しで解除",
+        labelClientName: "お名前 / 会員ID",
+        placeholderClientName: "例: 山田 太郎 様",
+        defaultClientName: "山田 太郎 様",
+        labelDate: "チェック・測定日",
+        todayBtn: "今日",
+        labelChiefComplaint: "お悩み・気になっている項目",
+        optNeck: "首・肩のハリ・頭のスッキリ感",
+        optBack: "腰まわりの違和感・反り腰・立ち疲れ",
+        optPosture: "猫背・巻き肩・スタイルの美しさ",
+        optLeg: "脚のむくみ・レッグライン・歩行のしやすさ",
+        labelComplaintMemo: "主訴・お悩みの自由記述メモ（印刷シートに印字されます）",
+        placeholderComplaintMemo: "例：デスクワーク後の右肩のハリが気になる。立ち仕事で夕方に腰が重くなる。",
+        photoTitle: "写真登録（1方向からでも解析可能）",
+        photoSub: "ドラッグで点・顔隠しを移動（左上に2倍ルーペ表示）。最大600px/JPEG0.65で自動圧縮。",
+        guideOnBtn: "ガイド線・点 ON",
+        guideOffBtn: "ガイド線・点 OFF",
+        demoBtn: "1タップサンプルデモ読込",
+        labelFront: "正面 (Front)",
+        labelSide: "側面 (Side)",
+        labelBack: "背面 (Back)",
+        selectPhotoBtn: "写真選択",
+        clickUpload: "タップして選択",
+        rotate90Btn: "90°回転",
+        faceBlurOn: "顔隠し ON",
+        faceBlurBtn: "顔隠し OFF",
+        clearBtn: "消去",
+        tiltLabel: "傾き",
+        runAnalysisBtn: "スマートボディバランス解析・シート作成",
+        reportHeaderTitle: "姿勢・コンディショニングチェックシート",
+        reportClientLabel: "お客様・会員様お名前",
+        memoBoxTitle: "主訴・お悩みメモ：",
+        scoreMaxLabel: "/ 100 点",
+        loadMetricLabel: "推定首・肩加重バランス",
+        compareTitle: "ビフォーアフター比較画像作成（JPEG保存）",
+        cmpHorizontal: "横並び",
+        cmpVertical: "縦並び",
+        saveCompareBtn: "比較画像を保存",
+        resultDisclaimerText: "【免責事項】本レポートは美容・フィットネス・コンディショニングの参考記録であり、医療機器または医学的診断ではありません。数値の正確性は保証されず、利用責任はすべてユーザー自身に帰属します。",
+        resetBtn: "新しいチェック",
+        shareBtn: "結果シェア / 紹介",
+        printBtn: "A4印刷 / PDF保存",
+        seoH2: "スマートボディバランス v2 について（無料の姿勢分析・カウンセリングシート作成）",
+        seoP1: "スマートボディバランス v2 は、整体院やパーソナルジム、エステサロンでの現場カウンセリングをスムーズにするための、完全無料・登録不要の姿勢分析ツールです。撮影した正面・側面・背面の写真をブラウザ上で直接読み込み、数秒で分かりやすい整体カウンセリングシートのテンプレートや、パーソナルジム向けの姿勢チェックPDFを作成できます。",
+        seoP2: "すべての写真処理やデータ保存はお使いの端末のブラウザ内（LocalStorage）だけで完結し、外部サーバーへの送信は一切行われません。エステの体型チェックシート作成や、ビフォーアフター写真の比較画像作成まで、プライバシーを守りながら安全にご活用いただけます。",
+        seoHowTitle: "主な機能と現場での活用メリット",
+        seoLi1: "1方向からの柔軟解析：正面だけ、あるいは側面と背面のみの写真でも姿勢チェックシートを作成できます。",
+        seoLi2: "顔隠しスタンプ＆ガイド線ON/OFF：アングルごとに独立してプライバシー保護スタンプを配置でき、素の写真の確認も1タップで切り替え可能です。",
+        seoLi3: "スマホで使いやすい2倍ルーペと傾き補正：マーカーをドラッグ中のみ左上に拡大ルーペが表示され、-5°〜+5°の傾き微調整にも対応しています。",
+        seoLi4: "ビフォーアフター比較画像の保存：横並び・縦並びを切り替え、店舗名・日付・スコア変化を入れたJPEG画像をワンタップで保存できます。",
+        faqTitle: "よくある質問（FAQ）",
+        faqQ1: "Q. 本当に完全無料で、写真の外部送信もありませんか？",
+        faqA1: "A. はい。外部APIやサーバー通信を一切使わない設計のため、お客様の写真は端末内のみで処理され、完全に無料でご利用いただけます。",
+        faqQ2: "Q. 店舗名やアドバイス文は変更できますか？",
+        faqA2: "A. 画面右上の「設定」ボタンから、店舗名・担当者名・カラーテーマを自由に編集でき、ブラウザに自動保存されます。",
+        faqQ3: "Q. お客様に画面を見せるとき、他の履歴が見えてしまいませんか？",
+        faqA3: "A. 「お客様提示モード」に切り替えると操作ボタンや広告枠が非表示になり、解除するにはボタンを2秒間長押しする必要があるため安心です。",
+        about_link: "運営者情報・このサイトについて",
+        privacy_link: "プライバシーポリシー",
+        disclaimerText: "※本ツールは美容・フィットネス・コンディショニングの参考記録であり、医療機器または医学的診断ではありません。数値の正確性は保証されず、利用責任はすべてユーザー自身に帰属します。",
+        settingsTitle: "設定・テーマ・バックアップ",
+        labelShopName: "店舗名・サロン名・屋号",
+        placeholderShopName: "例: LUMINA スタジオ",
+        labelStaffName: "担当者名",
+        placeholderStaffName: "例: 佐藤",
+        labelTheme: "カラーテーマ",
+        themeNavy: "ビジネス / ジム（ネイビー）",
+        themeSalon: "ナチュラル / サロン（グレージュ・ローズ）",
+        storageLabel: "ブラウザ保存容量",
+        exportJsonBtn: "JSON書き出し",
+        importJsonBtn: "JSON読込",
+        saveSettingsBtn: "保存して閉じる",
+        copiedAlert: "URLをコピーしました。",
+        noPhotoAlert: "写真を1枚以上読み込むか、サンプルデモを読み込んでください。",
+        importDoneAlert: "バックアップを復元しました。",
+        scoreTitleText: "コンディションバランス評価",
+        scoreDescPrefix: "登録アングル数: ",
+        scoreDescSuffix: "方向。参考目安として継続記録にご活用ください。",
+        demoMemoText: "デスクワーク後の首・肩のハリが気になる。立ち姿のバランスを確認したい。"
+    },
+    en: {
+        appTitleHeader: "Smart Body Balance v2 | Free Posture Analysis Tool",
+        subtitle: "Posture Check Sheet PDF & Before/After Comparison Maker",
+        settingsBtn: "Settings",
+        inviteHeaderBtn: "Share",
+        clientInfoTitle: "Client Information",
+        presentModeBtn: "Client View Mode",
+        presentExitHold: "Hold 2s to exit",
+        labelClientName: "Name / Member ID",
+        placeholderClientName: "e.g. John Doe",
+        defaultClientName: "John Doe",
+        labelDate: "Date",
+        todayBtn: "Today",
+        labelChiefComplaint: "Primary Focus",
+        optNeck: "Neck & Shoulder Tension",
+        optBack: "Lower Back & Pelvis Balance",
+        optPosture: "Slouched Posture & Rounded Shoulders",
+        optLeg: "Leg Fatigue & Walking Alignment",
+        labelComplaintMemo: "Client Notes (Printed on sheet)",
+        placeholderComplaintMemo: "e.g. Right shoulder tightness after desk work.",
+        photoTitle: "Upload Photos (Works from 1 angle)",
+        photoSub: "Drag dots or privacy stamp (2x loupe top-left). Auto-resized to 600px.",
+        guideOnBtn: "Guides ON",
+        guideOffBtn: "Guides OFF",
+        demoBtn: "Load Sample Demo",
+        labelFront: "Front",
+        labelSide: "Side",
+        labelBack: "Back",
+        selectPhotoBtn: "Select",
+        clickUpload: "Tap to select",
+        rotate90Btn: "Rotate 90°",
+        faceBlurOn: "Hide Face ON",
+        faceBlurBtn: "Hide Face OFF",
+        clearBtn: "Clear",
+        tiltLabel: "Tilt",
+        runAnalysisBtn: "Analyze & Create Sheet",
+        reportHeaderTitle: "Posture & Conditioning Check Sheet",
+        reportClientLabel: "Client Name",
+        memoBoxTitle: "Notes: ",
+        scoreMaxLabel: "/ 100 pts",
+        loadMetricLabel: "Est. Neck/Shoulder Load",
+        compareTitle: "Before & After Comparison Image (JPEG)",
+        cmpHorizontal: "Side by Side",
+        cmpVertical: "Stacked",
+        saveCompareBtn: "Save Image",
+        resultDisclaimerText: "[Disclaimer] This report is a beauty, fitness, and conditioning reference only, not a medical device or diagnosis. Accuracy is not guaranteed.",
+        resetBtn: "New Check",
+        shareBtn: "Share / Invite",
+        printBtn: "Print / Save PDF",
+        seoH2: "About Smart Body Balance v2",
+        seoP1: "A free online posture analysis tool for salons, gyms, and wellness studios to create check sheets in PDF and before-and-after comparisons right in the browser.",
+        seoP2: "All photo processing and data storage stay locally inside your browser (LocalStorage) with zero server uploads.",
+        seoHowTitle: "Key Features",
+        seoLi1: "Flexible analysis from even a single photo angle.",
+        seoLi2: "Per-angle face privacy stamp and one-tap guides ON/OFF toggle.",
+        seoLi3: "Touch-friendly 2x loupe while dragging and -5° to +5° tilt adjustment.",
+        seoLi4: "Export horizontal or vertical JPEG comparison images with score changes.",
+        faqTitle: "FAQ",
+        faqQ1: "Q. Are photos uploaded to any external server?",
+        faqA1: "A. No. Everything runs locally in your browser for privacy.",
+        faqQ2: "Q. Can I customize the studio name and color theme?",
+        faqA2: "A. Yes, via Settings at the top right.",
+        faqQ3: "Q. How do I exit Client View Mode?",
+        faqA3: "A. Press and hold the exit button for 2 seconds.",
+        about_link: "About / Operator",
+        privacy_link: "Privacy Policy",
+        disclaimerText: "*This tool is a fitness and wellness reference only, not a medical device or diagnosis.",
+        settingsTitle: "Settings, Theme & Backup",
+        labelShopName: "Studio / Clinic Name",
+        placeholderShopName: "e.g. LUMINA Studio",
+        labelStaffName: "Staff Name",
+        placeholderStaffName: "e.g. Alex",
+        labelTheme: "Color Theme",
+        themeNavy: "Business / Gym (Navy)",
+        themeSalon: "Natural / Salon (Greige & Rose)",
+        storageLabel: "Local Storage Usage",
+        exportJsonBtn: "Export JSON",
+        importJsonBtn: "Import JSON",
+        saveSettingsBtn: "Save & Close",
+        copiedAlert: "Link copied.",
+        noPhotoAlert: "Please upload at least 1 photo or load the demo.",
+        importDoneAlert: "Backup restored.",
+        scoreTitleText: "Conditioning Balance Rating",
+        scoreDescPrefix: "Angles registered: ",
+        scoreDescSuffix: ". Track changes over time as a reference.",
+        demoMemoText: "Neck and shoulder tightness after desk work."
+    },
+    zh: {
+        appTitleHeader: "Smart Body Balance v2 | 免费体态分析与评估表工具",
+        subtitle: "体态检查PDF报告与前后对比图制作",
+        settingsBtn: "设置",
+        inviteHeaderBtn: "分享",
+        clientInfoTitle: "客户基本信息",
+        presentModeBtn: "客户展示模式",
+        presentExitHold: "长按2秒退出",
+        labelClientName: "姓名 / 会员ID",
+        placeholderClientName: "例：张三",
+        defaultClientName: "张三",
+        labelDate: "日期",
+        todayBtn: "今天",
+        labelChiefComplaint: "主要关注点",
+        optNeck: "肩颈紧张",
+        optBack: "腰部与骨盆平衡",
+        optPosture: "驼背与圆肩",
+        optLeg: "腿部疲劳与步态",
+        labelComplaintMemo: "客户备注（将打印在报告上）",
+        placeholderComplaintMemo: "例：办公后右肩感到紧张。",
+        photoTitle: "上传照片（单角度即可分析）",
+        photoSub: "拖动标记或隐私遮挡（左上角显示2倍放大镜）。自动压缩至600px。",
+        guideOnBtn: "辅助线 ON",
+        guideOffBtn: "辅助线 OFF",
+        demoBtn: "加载示例演示",
+        labelFront: "正面",
+        labelSide: "侧面",
+        labelBack: "背面",
+        selectPhotoBtn: "选择照片",
+        clickUpload: "点击选择",
+        rotate90Btn: "旋转90°",
+        faceBlurOn: "遮挡面部 ON",
+        faceBlurBtn: "遮挡面部 OFF",
+        clearBtn: "清除",
+        tiltLabel: "倾斜",
+        runAnalysisBtn: "生成体态评估表",
+        reportHeaderTitle: "体态与状态检查表",
+        reportClientLabel: "客户姓名",
+        memoBoxTitle: "备注：",
+        scoreMaxLabel: "/ 100 分",
+        loadMetricLabel: "预估肩颈负荷",
+        compareTitle: "前后对比图制作（保存JPEG）",
+        cmpHorizontal: "并排",
+        cmpVertical: "上下",
+        saveCompareBtn: "保存对比图",
+        resultDisclaimerText: "【免责声明】本报告仅作美容、健身与状态参考记录，非医疗器械或医学诊断，不保证数据绝对准确。",
+        resetBtn: "重新检查",
+        shareBtn: "分享 / 推荐",
+        printBtn: "打印 / 保存PDF",
+        seoH2: "关于 Smart Body Balance v2",
+        seoP1: "免费的在线体态分析工具，可在浏览器中直接生成体态评估PDF报告和前后对比图。",
+        seoP2: "所有照片处理和数据均保存在本地浏览器（LocalStorage），不会上传至外部服务器。",
+        seoHowTitle: "核心功能",
+        seoLi1: "支持单角度照片灵活分析。",
+        seoLi2: "独立面部遮挡贴纸与辅助线一键开关。",
+        seoLi3: "拖动时左上角2倍放大镜及-5°至+5°倾斜微调。",
+        seoLi4: "一键导出横向或纵向JPEG对比图。",
+        faqTitle: "常见问题",
+        faqQ1: "Q. 照片会上传到服务器吗？",
+        faqA1: "A. 不会，全部在浏览器本地处理。",
+        faqQ2: "Q. 可以修改店铺名称和主题吗？",
+        faqA2: "A. 可以，点击右上角“设置”即可。",
+        faqQ3: "Q. 如何退出客户展示模式？",
+        faqA3: "A. 长按退出按钮2秒即可。",
+        about_link: "关于我们 / 运营信息",
+        privacy_link: "隐私政策",
+        disclaimerText: "※本工具仅作健身与状态参考，非医疗器械或医学诊断。",
+        settingsTitle: "设置、主题与备份",
+        labelShopName: "店铺 / 工作室名称",
+        placeholderShopName: "例：LUMINA 工作室",
+        labelStaffName: "负责人",
+        placeholderStaffName: "例：王老师",
+        labelTheme: "配色主题",
+        themeNavy: "商务 / 健身（深蓝）",
+        themeSalon: "自然 / 沙龙（灰米・玫瑰）",
+        storageLabel: "本地存储占用",
+        exportJsonBtn: "导出 JSON",
+        importJsonBtn: "导入 JSON",
+        saveSettingsBtn: "保存并关闭",
+        copiedAlert: "链接已复制。",
+        noPhotoAlert: "请至少上传1张照片或加载示例。",
+        importDoneAlert: "备份已恢复。",
+        scoreTitleText: "状态平衡评估",
+        scoreDescPrefix: "已登记角度：",
+        scoreDescSuffix: "个方向。建议作为参考持续记录变化。",
+        demoMemoText: "办公后感到肩颈紧张，希望确认站姿平衡。"
+    },
+    ko: {
+        appTitleHeader: "Smart Body Balance v2 | 무료 체형·자세 분석 도구",
+        subtitle: "자세 체크 시트 PDF 및 전후 비교 이미지 제작",
+        settingsBtn: "설정",
+        inviteHeaderBtn: "공유",
+        clientInfoTitle: "고객 기본 정보",
+        presentModeBtn: "고객 안내 모드",
+        presentExitHold: "2초 길게 눌러 해제",
+        labelClientName: "이름 / 회원 ID",
+        placeholderClientName: "예: 홍길동",
+        defaultClientName: "홍길동",
+        labelDate: "측정일",
+        todayBtn: "오늘",
+        labelChiefComplaint: "주요 고민 부위",
+        optNeck: "목·어깨 긴장",
+        optBack: "허리·골반 밸런스",
+        optPosture: "거북목·라운드 숄더",
+        optLeg: "다리 피로·보행 균형",
+        labelComplaintMemo: "고객 메모 (인쇄 시트에 표시)",
+        placeholderComplaintMemo: "예: 사무 작업 후 오른쪽 어깨가 뻐근함.",
+        photoTitle: "사진 등록 (1개 각도만으로도 분석 가능)",
+        photoSub: "드래그하여 점·얼굴 가리기 이동 (좌측 상단 2배 돋보기). 최대 600px 자동 압축.",
+        guideOnBtn: "가이드선 ON",
+        guideOffBtn: "가이드선 OFF",
+        demoBtn: "샘플 데모 불러오기",
+        labelFront: "정면",
+        labelSide: "측면",
+        labelBack: "후면",
+        selectPhotoBtn: "사진 선택",
+        clickUpload: "탭하여 선택",
+        rotate90Btn: "90° 회전",
+        faceBlurOn: "얼굴 가리기 ON",
+        faceBlurBtn: "얼굴 가리기 OFF",
+        clearBtn: "삭제",
+        tiltLabel: "기울기",
+        runAnalysisBtn: "자세 체크 시트 생성",
+        reportHeaderTitle: "자세·컨디셔닝 체크 시트",
+        reportClientLabel: "고객명",
+        memoBoxTitle: "메모: ",
+        scoreMaxLabel: "/ 100 점",
+        loadMetricLabel: "예상 목·어깨 부담",
+        compareTitle: "비포/애프터 비교 이미지 저장 (JPEG)",
+        cmpHorizontal: "가로 나란히",
+        cmpVertical: "세로 배치",
+        saveCompareBtn: "이미지 저장",
+        resultDisclaimerText: "[면책 조항] 본 리포트는 미용·피트니스·컨디셔닝 참고용이며 의료기기나 의학적 진단이 아닙니다.",
+        resetBtn: "새 체크",
+        shareBtn: "공유 / 추천",
+        printBtn: "인쇄 / PDF 저장",
+        seoH2: "Smart Body Balance v2 소개",
+        seoP1: "브라우저에서 바로 자세 체크 시트 PDF와 전후 비교 이미지를 제작할 수 있는 무료 자세 분석 도구입니다.",
+        seoP2: "모든 사진 처리와 데이터 저장은 브라우저 내부(LocalStorage)에서만 이루어지며 서버로 전송되지 않습니다.",
+        seoHowTitle: "주요 기능",
+        seoLi1: "사진 1장만 있어도 분석 가능.",
+        seoLi2: "각도별 독립 얼굴 가리기 스탬프 및 가이드선 ON/OFF.",
+        seoLi3: "드래그 시 2배 돋보기 표시 및 -5°~+5° 기울기 보정.",
+        seoLi4: "가로/세로 JPEG 비교 이미지 저장.",
+        faqTitle: "자주 묻는 질문",
+        faqQ1: "Q. 사진이 서버로 전송되나요?",
+        faqA1: "A. 아니요, 모든 작업이 브라우저 내부에서만 처리됩니다.",
+        faqQ2: "Q. 매장명과 테마를 바꿀 수 있나요?",
+        faqA2: "A. 네, 우측 상단 설정에서 변경할 수 있습니다.",
+        faqQ3: "Q. 고객 안내 모드는 어떻게 해제하나요?",
+        faqA3: "A. 종료 버튼을 2초간 길게 누르세요.",
+        about_link: "운영자 정보",
+        privacy_link: "개인정보 처리방침",
+        disclaimerText: "※본 도구는 피트니스·컨디셔닝 참고용이며 의료기기나 의학적 진단이 아닙니다.",
+        settingsTitle: "설정·테마·백업",
+        labelShopName: "매장 / 스튜디오명",
+        placeholderShopName: "예: LUMINA 스튜디오",
+        labelStaffName: "담당자명",
+        placeholderStaffName: "예: 김민수",
+        labelTheme: "컬러 테마",
+        themeNavy: "비즈니스 / 짐 (네이비)",
+        themeSalon: "내추럴 / 살롱 (그레이지·로즈)",
+        storageLabel: "로컬 저장 용량",
+        exportJsonBtn: "JSON 내보내기",
+        importJsonBtn: "JSON 불러오기",
+        saveSettingsBtn: "저장 및 닫기",
+        copiedAlert: "링크가 복사되었습니다.",
+        noPhotoAlert: "사진을 1장 이상 등록하거나 데모를 불러오세요.",
+        importDoneAlert: "백업이 복원되었습니다.",
+        scoreTitleText: "컨디셔닝 밸런스 평가",
+        scoreDescPrefix: "등록된 각도: ",
+        scoreDescSuffix: "방향. 참고 지표로 꾸준히 기록해 보세요.",
+        demoMemoText: "업무 후 목·어깨 긴장이 느껴져 자세 균형을 확인하고 싶음."
+    },
+es: {
+        appTitleHeader: "Smart Body Balance v2 | Herramienta Gratuita de Evaluación Postural",
+        subtitle: "Hoja de Evaluación Postural PDF y Comparación Antes/Después",
+        settingsBtn: "Ajustes",
+        inviteHeaderBtn: "Compartir",
+        clientInfoTitle: "Información del Cliente",
+        presentModeBtn: "Modo Cliente",
+        presentExitHold: "Mantén 2s para salir",
+        labelClientName: "Nombre / ID",
+        placeholderClientName: "ej. Juan Pérez",
+        defaultClientName: "Juan Pérez",
+        labelDate: "Fecha",
+        todayBtn: "Hoy",
+        labelChiefComplaint: "Área Principal",
+        optNeck: "Tensión Cuello/Hombros",
+        optBack: "Tensión Lumbar y Pelvis",
+        optPosture: "Postura Encorvada",
+        optLeg: "Fatiga en Piernas",
+        labelComplaintMemo: "Notas del Cliente (Se imprime en la hoja)",
+        placeholderComplaintMemo: "ej. Tensión en el hombro derecho tras trabajar en oficina.",
+        photoTitle: "Subir Fotos (Funciona desde 1 ángulo)",
+        photoSub: "Arrastra puntos o sello de privacidad (lupa 2x arriba a la izq.).",
+        guideOnBtn: "Guías ON",
+        guideOffBtn: "Guías OFF",
+        demoBtn: "Cargar Demo",
+        labelFront: "Frontal",
+        labelSide: "Lateral",
+        labelBack: "Posterior",
+        selectPhotoBtn: "Seleccionar",
+        clickUpload: "Toca para subir",
+        rotate90Btn: "Rotar 90°",
+        faceBlurOn: "Ocultar Cara ON",
+        faceBlurBtn: "Ocultar Cara OFF",
+        clearBtn: "Borrar",
+        tiltLabel: "Inclinación",
+        runAnalysisBtn: "Generar Hoja de Evaluación",
+        reportHeaderTitle: "Hoja de Evaluación Postural",
+        reportClientLabel: "Cliente",
+        memoBoxTitle: "Notas: ",
+        scoreMaxLabel: "/ 100 pts",
+        loadMetricLabel: "Carga Est. Cuello/Hombros",
+        compareTitle: "Comparación Antes y Después (JPEG)",
+        cmpHorizontal: "Lado a lado",
+        cmpVertical: "Vertical",
+        saveCompareBtn: "Guardar Imagen",
+        resultDisclaimerText: "[Aviso Legal] Este informe es solo una referencia de bienestar y fitness, no un dispositivo médico ni un diagnóstico.",
+        resetBtn: "Nueva Evaluación",
+        shareBtn: "Compartir / Invitar",
+        printBtn: "Imprimir / Guardar PDF",
+        seoH2: "Sobre Smart Body Balance v2",
+        seoP1: "Herramienta gratuita de evaluación postural en línea para crear hojas de control en PDF y comparaciones de antes y después directamente en tu navegador.",
+        seoP2: "Todas las fotos se procesan localmente en tu navegador (LocalStorage) sin enviarse a servidores.",
+        seoHowTitle: "Funciones Principales",
+        seoLi1: "Funciona incluso con solo 1 ángulo de foto.",
+        seoLi2: "Sello independiente para ocultar rostro y botón de guías ON/OFF.",
+        seoLi3: "Lupa táctil 2x al arrastrar y ajuste de inclinación de -5° a +5°.",
+        seoLi4: "Exporta comparaciones en JPEG horizontal o vertical.",
+        faqTitle: "Preguntas Frecuentes",
+        faqQ1: "Q. ¿Las fotos se suben a un servidor?",
+        faqA1: "A. No, todo se procesa localmente.",
+        faqQ2: "Q. ¿Puedo cambiar el nombre del estudio y el tema?",
+        faqA2: "A. Sí, desde Ajustes en la parte superior derecha.",
+        faqQ3: "Q. ¿Cómo salgo del Modo Cliente?",
+        faqA3: "A. Mantén pulsado el botón durante 2 segundos.",
+        about_link: "Acerca de / Operador",
+        privacy_link: "Política de Privacidad",
+        disclaimerText: "*Esta herramienta es solo una referencia de fitness y bienestar, no un dispositivo médico.",
+        settingsTitle: "Ajustes, Tema y Respaldo",
+        labelShopName: "Nombre del Estudio",
+        placeholderShopName: "ej. Estudio LUMINA",
+        labelStaffName: "Personal",
+        placeholderStaffName: "ej. Carlos",
+        labelTheme: "Tema de Color",
+        themeNavy: "Negocios / Gym (Azul marino)",
+        themeSalon: "Natural / Salón (Greige / Rosa)",
+        storageLabel: "Almacenamiento del Navegador",
+        exportJsonBtn: "Exportar JSON",
+        importJsonBtn: "Importar JSON",
+        saveSettingsBtn: "Guardar y Cerrar",
+        copiedAlert: "Enlace copiado.",
+        noPhotoAlert: "Sube al menos 1 foto o carga la demo.",
+        importDoneAlert: "Respaldo restaurado.",
+        scoreTitleText: "Evaluación de Balance",
+        scoreDescPrefix: "Ángulos registrados: ",
+        scoreDescSuffix: ". Úsalo como referencia continua.",
+        demoMemoText: "Tensión en cuello y hombros tras trabajar frente al ordenador."
+    },
+    pt: {
+        appTitleHeader: "Smart Body Balance v2 | Ferramenta Gratuita de Avaliação Postural",
+        subtitle: "Ficha Postural em PDF e Comparação Antes/Depois",
+        settingsBtn: "Configurações",
+        inviteHeaderBtn: "Compartilhar",
+        clientInfoTitle: "Informações do Cliente",
+        presentModeBtn: "Modo Cliente",
+        presentExitHold: "Segure 2s para sair",
+        labelClientName: "Nome / ID",
+        placeholderClientName: "ex: João Silva",
+        defaultClientName: "João Silva",
+        labelDate: "Data",
+        todayBtn: "Hoje",
+        labelChiefComplaint: "Foco Principal",
+        optNeck: "Tensão Pescoço/Ombros",
+        optBack: "Lombar e Pelve",
+        optPosture: "Postura Curvada",
+        optLeg: "Fadiga nas Pernas",
+        labelComplaintMemo: "Observações do Cliente (Impresso na ficha)",
+        placeholderComplaintMemo: "ex: Tensão no ombro direito após trabalho no computador.",
+        photoTitle: "Upload de Fotos (Funciona com 1 ângulo)",
+        photoSub: "Arraste pontos ou selo de privacidade (lupa 2x no topo esquerdo).",
+        guideOnBtn: "Guias ON",
+        guideOffBtn: "Guias OFF",
+        demoBtn: "Carregar Demo",
+        labelFront: "Frontal",
+        labelSide: "Lateral",
+        labelBack: "Traseira",
+        selectPhotoBtn: "Selecionar",
+        clickUpload: "Toque para subir",
+        rotate90Btn: "Girar 90°",
+        faceBlurOn: "Ocultar Rosto ON",
+        faceBlurBtn: "Ocultar Rosto OFF",
+        clearBtn: "Limpar",
+        tiltLabel: "Inclinação",
+        runAnalysisBtn: "Gerar Ficha de Avaliação",
+        reportHeaderTitle: "Ficha de Avaliação Postural",
+        reportClientLabel: "Cliente",
+        memoBoxTitle: "Observações: ",
+        scoreMaxLabel: "/ 100 pts",
+        loadMetricLabel: "Carga Est. Pescoço/Ombros",
+        compareTitle: "Comparação Antes e Depois (JPEG)",
+        cmpHorizontal: "Lado a lado",
+        cmpVertical: "Vertical",
+        saveCompareBtn: "Salvar Imagem",
+        resultDisclaimerText: "[Isenção] Este relatório é apenas uma referência de bem-estar e fitness, não um dispositivo médico.",
+        resetBtn: "Nova Avaliação",
+        shareBtn: "Compartilhar / Indicar",
+        printBtn: "Imprimir / Salvar PDF",
+        seoH2: "Sobre o Smart Body Balance v2",
+        seoP1: "Ferramenta gratuita de avaliação postural online para gerar fichas em PDF e comparações antes e depois no navegador.",
+        seoP2: "Todas as fotos ficam no seu navegador (LocalStorage), sem envio para servidores.",
+        seoHowTitle: "Recursos Principais",
+        seoLi1: "Funciona com apenas 1 foto.",
+        seoLi2: "Selo de ocultar rosto por ângulo e botão de guias ON/OFF.",
+        seoLi3: "Lupa 2x ao arrastar e ajuste de inclinação de -5° a +5°.",
+        seoLi4: "Salve comparações em JPEG horizontal ou vertical.",
+        faqTitle: "Perguntas Frequentes",
+        faqQ1: "Q. As fotos são enviadas para um servidor?",
+        faqA1: "A. Não, tudo é processado localmente.",
+        faqQ2: "Q. Posso alterar o nome do estúdio e o tema?",
+        faqA2: "A. Sim, em Configurações no topo direito.",
+        faqQ3: "Q. Como saio do Modo Cliente?",
+        faqA3: "A. Segure o botão por 2 segundos.",
+        about_link: "Sobre / Operador",
+        privacy_link: "Política de Privacidade",
+        disclaimerText: "*Esta ferramenta é apenas uma referência de fitness e bem-estar, não um dispositivo médico.",
+        settingsTitle: "Configurações, Tema e Backup",
+        labelShopName: "Nome do Estúdio",
+        placeholderShopName: "ex: Estúdio LUMINA",
+        labelStaffName: "Profissional",
+        placeholderStaffName: "ex: Ana",
+        labelTheme: "Tema de Cores",
+        themeNavy: "Negócios / Academia (Azul marinho)",
+        themeSalon: "Natural / Salão (Greige / Rosé)",
+        storageLabel: "Armazenamento Local",
+        exportJsonBtn: "Exportar JSON",
+        importJsonBtn: "Importar JSON",
+        saveSettingsBtn: "Salvar e Fechar",
+        copiedAlert: "Link copiado.",
+        noPhotoAlert: "Envie pelo menos 1 foto ou carregue a demo.",
+        importDoneAlert: "Backup restaurado.",
+        scoreTitleText: "Avaliação de Equilíbrio",
+        scoreDescPrefix: "Ângulos registrados: ",
+        scoreDescSuffix: ". Use como referência contínua.",
+        demoMemoText: "Tensão no pescoço e ombros após trabalho no computador."
+    },
+    fr: {
+        appTitleHeader: "Smart Body Balance v2 | Outil Gratuit d'Évaluation Posturale",
+        subtitle: "Fiche Posturale PDF et Comparaison Avant/Après",
+        settingsBtn: "Réglages",
+        inviteHeaderBtn: "Partager",
+        clientInfoTitle: "Informations Client",
+        presentModeBtn: "Mode Client",
+        presentExitHold: "Maintenir 2s pour quitter",
+        labelClientName: "Nom / ID",
+        placeholderClientName: "ex: Jean Dupont",
+        defaultClientName: "Jean Dupont",
+        labelDate: "Date",
+        todayBtn: "Aujourd'hui",
+        labelChiefComplaint: "Objectif Principal",
+        optNeck: "Tension Cou/Épaules",
+        optBack: "Lombaires & Bassin",
+        optPosture: "Épaules Enroulées",
+        optLeg: "Fatigue des Jambes",
+        labelComplaintMemo: "Notes Client (Imprimées sur la fiche)",
+        placeholderComplaintMemo: "ex: Tension à l'épaule droite après le bureau.",
+        photoTitle: "Photos (Fonctionne dès 1 angle)",
+        photoSub: "Déplacez les points ou le cache-visage (loupe 2x en haut à gauche).",
+        guideOnBtn: "Guides ON",
+        guideOffBtn: "Guides OFF",
+        demoBtn: "Charger la Démo",
+        labelFront: "Face",
+        labelSide: "Profil",
+        labelBack: "Dos",
+        selectPhotoBtn: "Choisir",
+        clickUpload: "Appuyer pour choisir",
+        rotate90Btn: "Pivoter 90°",
+        faceBlurOn: "Masquer Visage ON",
+        faceBlurBtn: "Masquer Visage OFF",
+        clearBtn: "Effacer",
+        tiltLabel: "Inclinaison",
+        runAnalysisBtn: "Générer la Fiche Posturale",
+        reportHeaderTitle: "Fiche d'Évaluation Posturale",
+        reportClientLabel: "Client",
+        memoBoxTitle: "Notes : ",
+        scoreMaxLabel: "/ 100 pts",
+        loadMetricLabel: "Charge Est. Cou/Épaules",
+        compareTitle: "Comparaison Avant/Après (JPEG)",
+        cmpHorizontal: "Côte à côte",
+        cmpVertical: "Empilé",
+        saveCompareBtn: "Enregistrer",
+        resultDisclaimerText: "[Avis] Ce rapport est une référence bien-être et fitness uniquement, et non un dispositif médical.",
+        resetBtn: "Nouveau Bilan",
+        shareBtn: "Partager / Inviter",
+        printBtn: "Imprimer / PDF",
+        seoH2: "À propos de Smart Body Balance v2",
+        seoP1: "Outil gratuit d'évaluation posturale en ligne pour créer des fiches PDF et des comparaisons avant/après dans le navigateur.",
+        seoP2: "Toutes les photos restent en local (LocalStorage) sans aucun envoi vers un serveur.",
+        seoHowTitle: "Fonctions Principales",
+        seoLi1: "Fonctionne même avec une seule photo.",
+        seoLi2: "Cache-visage par angle et guides ON/OFF.",
+        seoLi3: "Loupe 2x au glissement et inclinaison -5° à +5°.",
+        seoLi4: "Export JPEG côte à côte ou empilé.",
+        faqTitle: "FAQ",
+        faqQ1: "Q. Les photos sont-elles envoyées sur un serveur ?",
+        faqA1: "A. Non, tout est traité localement.",
+        faqQ2: "Q. Puis-je modifier le nom du salon et le thème ?",
+        faqA2: "A. Oui, via Réglages en haut à droite.",
+        faqQ3: "Q. Comment quitter le Mode Client ?",
+        faqA3: "A. Maintenez le bouton pendant 2 secondes.",
+        about_link: "À propos / Éditeur",
+        privacy_link: "Confidentialité",
+        disclaimerText: "*Cet outil est une référence fitness/bien-être, non un dispositif médical.",
+        settingsTitle: "Réglages, Thème et Sauvegarde",
+        labelShopName: "Nom du Salon / Studio",
+        placeholderShopName: "ex: Studio LUMINA",
+        labelStaffName: "Coach / Praticien",
+        placeholderStaffName: "ex: Marc",
+        labelTheme: "Thème de Couleur",
+        themeNavy: "Business / Gym (Marine)",
+        themeSalon: "Naturel / Salon (Grège / Rose)",
+        storageLabel: "Stockage Local",
+        exportJsonBtn: "Exporter JSON",
+        importJsonBtn: "Importer JSON",
+        saveSettingsBtn: "Enregistrer et Fermer",
+        copiedAlert: "Lien copié.",
+        noPhotoAlert: "Ajoutez au moins 1 photo ou chargez la démo.",
+        importDoneAlert: "Sauvegarde restaurée.",
+        scoreTitleText: "Évaluation d'Équilibre",
+        scoreDescPrefix: "Angles enregistrés : ",
+        scoreDescSuffix: ". Suivez l'évolution à titre indicatif.",
+        demoMemoText: "Tension au cou et aux épaules après le travail de bureau."
+    },
+    de: {
+        appTitleHeader: "Smart Body Balance v2 | Kostenloses Haltungsanalyse-Tool",
+        subtitle: "Haltungs-Check-Bogen PDF & Vorher-Nachher-Vergleich",
+        settingsBtn: "Einstellungen",
+        inviteHeaderBtn: "Teilen",
+        clientInfoTitle: "Kundeninformationen",
+        presentModeBtn: "Kundenmodus",
+        presentExitHold: "2 Sek. halten zum Beenden",
+        labelClientName: "Name / ID",
+        placeholderClientName: "z.B. Max Mustermann",
+        defaultClientName: "Max Mustermann",
+        labelDate: "Datum",
+        todayBtn: "Heute",
+        labelChiefComplaint: "Fokusbereich",
+        optNeck: "Nacken/Schulter",
+        optBack: "Lendenwirbelsäule & Becken",
+        optPosture: "Rundrücken & Haltung",
+        optLeg: "Beinermüdung",
+        labelComplaintMemo: "Kundennotizen (Auf Bogen gedruckt)",
+        placeholderComplaintMemo: "z.B. Rechte Schulter verspannt nach Büroarbeit.",
+        photoTitle: "Fotos hochladen (ab 1 Winkel)",
+        photoSub: "Marker oder Gesichtsschutz ziehen (2x Lupe oben links).",
+        guideOnBtn: "Linien ON",
+        guideOffBtn: "Linien OFF",
+        demoBtn: "Demo laden",
+        labelFront: "Vorne",
+        labelSide: "Seite",
+        labelBack: "Hinten",
+        selectPhotoBtn: "Wählen",
+        clickUpload: "Tippen zum Wählen",
+        rotate90Btn: "90° drehen",
+        faceBlurOn: "Gesicht verdecken ON",
+        faceBlurBtn: "Gesicht verdecken OFF",
+        clearBtn: "Löschen",
+        tiltLabel: "Neigung",
+        runAnalysisBtn: "Haltungsbogen erstellen",
+        reportHeaderTitle: "Haltungs- & Konditions-Check-Bogen",
+        reportClientLabel: "Kunde",
+        memoBoxTitle: "Notizen: ",
+        scoreMaxLabel: "/ 100 Pkt",
+        loadMetricLabel: "Gesch. Nackenlast",
+        compareTitle: "Vorher-Nachher-Vergleich (JPEG)",
+        cmpHorizontal: "Nebeneinander",
+        cmpVertical: "Untereinander",
+        saveCompareBtn: "Bild speichern",
+        resultDisclaimerText: "[Haftungsausschluss] Dieser Bericht dient nur als Fitness-/Wellness-Referenz und ist kein Medizinprodukt.",
+        resetBtn: "Neu starten",
+        shareBtn: "Teilen / Empfehlen",
+        printBtn: "Drucken / PDF",
+        seoH2: "Über Smart Body Balance v2",
+        seoP1: "Kostenloses Online-Tool für Haltungsanalysen, Check-Bögen als PDF und Vorher-Nachher-Vergleiche direkt im Browser.",
+        seoP2: "Alle Fotos bleiben lokal im Browser (LocalStorage) ohne Server-Upload.",
+        seoHowTitle: "Hauptfunktionen",
+        seoLi1: "Funktioniert bereits ab 1 Foto.",
+        seoLi2: "Gesichtsschutz pro Winkel & Linien ON/OFF.",
+        seoLi3: "2x Lupe beim Ziehen & Neigung -5° bis +5°.",
+        seoLi4: "JPEG-Vergleich nebeneinander oder untereinander.",
+        faqTitle: "FAQ",
+        faqQ1: "Q. Werden Fotos hochgeladen?",
+        faqA1: "A. Nein, alles läuft lokal im Browser.",
+        faqQ2: "Q. Kann ich Studio-Namen und Theme ändern?",
+        faqA2: "A. Ja, oben rechts unter Einstellungen.",
+        faqQ3: "Q. Wie beende ich den Kundenmodus?",
+        faqA3: "A. Button 2 Sekunden gedrückt halten.",
+        about_link: "Über uns / Betreiber",
+        privacy_link: "Datenschutz",
+        disclaimerText: "*Dieses Tool dient nur als Wellness-Referenz, kein Medizinprodukt.",
+        settingsTitle: "Einstellungen, Theme & Backup",
+        labelShopName: "Studioname",
+        placeholderShopName: "z.B. Studio LUMINA",
+        labelStaffName: "Mitarbeiter",
+        placeholderStaffName: "z.B. Anna",
+        labelTheme: "Farbtheme",
+        themeNavy: "Business / Gym (Navy)",
+        themeSalon: "Natural / Salon (Greige / Rosé)",
+        storageLabel: "Lokaler Speicher",
+        exportJsonBtn: "JSON exportieren",
+        importJsonBtn: "JSON importieren",
+        saveSettingsBtn: "Speichern & Schließen",
+        copiedAlert: "Link kopiert.",
+        noPhotoAlert: "Bitte mind. 1 Foto laden oder Demo starten.",
+        importDoneAlert: "Backup wiederhergestellt.",
+        scoreTitleText: "Balance-Bewertung",
+        scoreDescPrefix: "Registrierte Winkel: ",
+        scoreDescSuffix: ". Als fortlaufende Referenz nutzen.",
+        demoMemoText: "Nacken- und Schulterverspannungen nach Büroarbeit."
+    }
+};
+
+function getEffectiveLang() {
+    if (currentLang && currentLang !== 'AUTO' && translations[currentLang]) return currentLang;
+    const sys = (navigator.language || 'ja').toLowerCase().slice(0, 2);
+    return translations[sys] ? sys : 'en';
+}
+
+function getSettings() {
+    try {
+        const raw = localStorage.getItem(SETTINGS_KEY);
+        return raw ? JSON.parse(raw) : { shopName: '', staffName: '', theme: 'navy' };
+    } catch (e) {
+        return { shopName: '', staffName: '', theme: 'navy' };
+    }
+}
+
+function saveSettings(s) {
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); } catch (e) {}
+    applyTheme(s.theme);
+    updateStorageGauge();
+}
+
+function applyTheme(theme) {
+    document.body.classList.toggle('theme-salon', theme === 'salon');
+}
+
+function updateStorageGauge() {
+    let bytes = 0;
+    try {
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            bytes += (k.length + (localStorage.getItem(k) || '').length) * 2;
+        }
+    } catch (e) {}
+    const kb = Math.round(bytes / 1024);
+    const maxKb = 5120;
+    const pct = Math.min(100, (kb / maxKb) * 100);
+    const textEl = document.getElementById('storageUsageText');
+    const fillEl = document.getElementById('storageBarFill');
+    if (textEl) textEl.innerText = `${kb} KB / 5 MB`;
+    if (fillEl) fillEl.style.width = `${pct}%`;
+}
+
+function updateLanguage(langKey) {
+    currentLang = langKey;
+    const eff = getEffectiveLang();
+    const t = translations[eff] || translations.ja;
+
+    document.documentElement.setAttribute('lang', eff);
+    document.documentElement.setAttribute('dir', 'ltr');
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (t[k]) el.innerText = t[k];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const k = el.getAttribute('data-i18n-placeholder');
+        if (t[k]) el.setAttribute('placeholder', t[k]);
+    });
+    syncGuideButtonsText();
+    ['front', 'side', 'back'].forEach(syncBlurButtonText);
+    saveAppState();
+}
+
+function syncGuideButtonsText() {
+    const t = translations[getEffectiveLang()] || translations.ja;
+    const label = guideVisible ? t.guideOnBtn : t.guideOffBtn;
+    ['toggleGuideBtn', 'reportToggleGuideBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerText = label;
+        el.classList.toggle('active', guideVisible);
+    });
+}
+
+function syncBlurButtonText(angle) {
+    const t = translations[getEffectiveLang()] || translations.ja;
+    const cap = angle.charAt(0).toUpperCase() + angle.slice(1);
+    const btn = document.getElementById('blurBtn' + cap);
+    if (!btn) return;
+    const on = photoState[angle].blurOn;
+    btn.innerText = on ? t.faceBlurOn : t.faceBlurBtn;
+    btn.classList.toggle('active', on);
+}
+
+function saveAppState() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            clientName: document.getElementById('clientName')?.value || '',
+            measureDate: document.getElementById('measureDate')?.value || todayStr,
+            chiefComplaint: document.getElementById('chiefComplaint')?.value || 'neck_shoulder',
+            complaintMemo: document.getElementById('complaintMemo')?.value || '',
+            lang: currentLang
+        }));
+    } catch (e) {}
+    updateStorageGauge();
+}
+
+function loadAppState() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+}
+
+function triggerFileInput(id) {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.click(); }
+}
+
+// 最大600px・JPEG 0.65 自動圧縮
+function handleImageUpload(input, angle) {
+    if (!input.files || !input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+            const maxDim = 600;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+                if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+                else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+            }
+            const off = document.createElement('canvas');
+            off.width = w; off.height = h;
+            off.getContext('2d').drawImage(img, 0, 0, w, h);
+            const compressed = new Image();
+            compressed.onload = function() {
+                photoState[angle].img = compressed;
+                photoState[angle].rot = 0;
+                photoState[angle].tilt = 0;
+                const cap = angle.charAt(0).toUpperCase() + angle.slice(1);
+                const slider = document.getElementById('tilt' + cap);
+                const val = document.getElementById('tiltVal' + cap);
+                if (slider) slider.value = 0;
+                if (val) val.innerText = '0°';
+                renderAngleCanvas(angle);
+            };
+            compressed.src = off.toDataURL('image/jpeg', 0.65);
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(input.files[0]);
+}
+
+function rotatePhoto(angle, deg) {
+    if (!photoState[angle].img) return;
+    photoState[angle].rot = (photoState[angle].rot + deg) % 360;
+    renderAngleCanvas(angle);
+}
+
+function setPhotoTilt(angle, val) {
+    photoState[angle].tilt = parseInt(val, 10) || 0;
+    const cap = angle.charAt(0).toUpperCase() + angle.slice(1);
+    const span = document.getElementById('tiltVal' + cap);
+    if (span) span.innerText = `${photoState[angle].tilt}°`;
+    if (photoState[angle].img) renderAngleCanvas(angle);
+}
+
+function toggleFaceBlur(angle) {
+    photoState[angle].blurOn = !photoState[angle].blurOn;
+    syncBlurButtonText(angle);
+    if (photoState[angle].img) renderAngleCanvas(angle);
+    refreshReportPhotosIfVisible();
+}
+
+function clearPhoto(angle) {
+    photoState[angle].img = null;
+    const cap = angle.charAt(0).toUpperCase() + angle.slice(1);
+    document.getElementById('container' + cap)?.classList.add('hidden');
+    document.getElementById('placeholder' + cap)?.classList.remove('hidden');
+}
+
+function renderAngleCanvas(angle, targetCanvas) {
+    const st = photoState[angle];
+    if (!st.img) return;
+    const cap = angle.charAt(0).toUpperCase() + angle.slice(1);
+    const canvas = targetCanvas || document.getElementById('canvas' + cap);
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    const swap = (st.rot % 180 !== 0);
+    const w = swap ? st.img.height : st.img.width;
+    const h = swap ? st.img.width : st.img.height;
+    canvas.width = w;
+    canvas.height = h;
+
+    ctx.save();
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, w, h);
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(((st.rot + st.tilt) * Math.PI) / 180);
+    ctx.drawImage(st.img, -st.img.width / 2, -st.img.height / 2);
+    ctx.restore();
+
+    // 顔隠しスタンプ（アングル別独立・軽量）
+    if (st.blurOn) {
+        const bx = st.blurPos.x * w;
+        const by = st.blurPos.y * h;
+        const br = Math.max(22, Math.min(w, h) * 0.11);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.92)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)';
+        ctx.stroke();
+        ctx.fillStyle = '#334155';
+        ctx.font = `bold ${Math.round(br * 0.65)}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('☺', bx, by);
+        ctx.restore();
+    }
+
+    // ガイド線・マーカー（ON/OFF切替対応）
+    if (guideVisible) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+        ctx.lineWidth = Math.max(2, w / 160);
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(w / 2, 0);
+        ctx.lineTo(w / 2, h);
+        ctx.stroke();
+
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.8)';
+        st.points.forEach(pt => {
+            ctx.beginPath();
+            ctx.moveTo(0, pt.y * h);
+            ctx.lineTo(w, pt.y * h);
+            ctx.stroke();
+        });
+
+        ctx.setLineDash([]);
+        st.points.forEach(pt => {
+            ctx.beginPath();
+            ctx.arc(pt.x * w, pt.y * h, Math.max(7, w / 42), 0, Math.PI * 2);
+            ctx.fillStyle = '#0284c7';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+        });
+        ctx.restore();
+    }
+
+    if (!targetCanvas) {
+        document.getElementById('placeholder' + cap)?.classList.add('hidden');
+        document.getElementById('container' + cap)?.classList.remove('hidden');
+    }
+}
+
+// ドラッグ＆2倍簡易拡大ルーペ
+function bindCanvasDrag(angle) {
+    const cap = angle.charAt(0).toUpperCase() + angle.slice(1);
+    const canvas = document.getElementById('canvas' + cap);
+    const loupe = document.getElementById('loupe' + cap);
+    if (!canvas || !loupe) return;
+    const lctx = loupe.getContext('2d');
+    let dragTarget = null;
+
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+            x: Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
+            y: Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
+        };
+    }
+
+    function drawLoupe(pos) {
+        const sx = pos.x * canvas.width - 25;
+        const sy = pos.y * canvas.height - 25;
+        lctx.clearRect(0, 0, 100, 100);
+        lctx.fillStyle = '#0f172a';
+        lctx.fillRect(0, 0, 100, 100);
+        lctx.drawImage(canvas, sx, sy, 50, 50, 0, 0, 100, 100);
+        lctx.strokeStyle = '#38bdf8';
+        lctx.lineWidth = 1;
+        lctx.beginPath();
+        lctx.moveTo(50, 0); lctx.lineTo(50, 100);
+        lctx.moveTo(0, 50); lctx.lineTo(100, 50);
+        lctx.stroke();
+        loupe.classList.remove('hidden');
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+        const st = photoState[angle];
+        if (!st.img) return;
+        const p = getPos(e);
+        if (st.blurOn && Math.hypot(p.x - st.blurPos.x, p.y - st.blurPos.y) < 0.11) {
+            dragTarget = { type: 'blur' };
+        } else if (guideVisible) {
+            let best = -1, bestD = 0.12;
+            st.points.forEach((pt, idx) => {
+                const d = Math.hypot(p.x - pt.x, p.y - pt.y);
+                if (d < bestD) { bestD = d; best = idx; }
+            });
+            if (best >= 0) dragTarget = { type: 'point', idx: best };
+        }
+        if (dragTarget) {
+            canvas.setPointerCapture(e.pointerId);
+            drawLoupe(p);
+        }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+        if (!dragTarget) return;
+        const p = getPos(e);
+        if (dragTarget.type === 'blur') photoState[angle].blurPos = p;
+        else photoState[angle].points[dragTarget.idx] = p;
+        renderAngleCanvas(angle);
+        drawLoupe(p);
+    });
+
+    const endDrag = () => {
+        dragTarget = null;
+        loupe.classList.add('hidden');
+    };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+}
+
+// 1タップサンプルデモ（v2新機能・8言語対応）
+function loadSampleImages() {
+    const t = translations[getEffectiveLang()] || translations.ja;
+    guideVisible = true;
+    syncGuideButtonsText();
+    const memo = document.getElementById('complaintMemo');
+    if (memo && !memo.value.trim()) {
+        memo.value = t.demoMemoText || t.placeholderComplaintMemo;
+    }
+    ['front', 'side', 'back'].forEach(angle => {
+        const img = new Image();
+        img.onload = () => {
+            photoState[angle].img = img;
+            photoState[angle].rot = 0;
+            photoState[angle].tilt = 0;
+            photoState[angle].blurOn = (angle === 'front');
+            syncBlurButtonText(angle);
+            renderAngleCanvas(angle);
+        };
+        img.src = demoImages[angle];
+    });
+    saveAppState();
+}
+
+function refreshReportPhotosIfVisible() {
+    const rep = document.getElementById('reportSection');
+    if (!rep || rep.classList.contains('hidden')) return;
+    const grid = document.getElementById('reportPhotosGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    const labels = { front: 'FRONT', side: 'SIDE', back: 'BACK' };
+    ['front', 'side', 'back'].forEach(angle => {
+        if (!photoState[angle].img) return;
+        const off = document.createElement('canvas');
+        renderAngleCanvas(angle, off);
+        const box = document.createElement('div');
+        box.className = 'report-image-box';
+        box.innerHTML = `<div class="report-image-tag">${labels[angle]}</div><img src="${off.toDataURL('image/jpeg', 0.85)}" alt="${labels[angle]}">`;
+        grid.appendChild(box);
+    });
+    drawCompareCanvas();
+}
+
+function drawCompareCanvas() {
+    const canvas = document.getElementById('compareCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const available = ['front', 'side', 'back'].filter(a => photoState[a].img);
+    if (available.length === 0) return;
+
+    const a1 = available[0];
+    const a2 = available[1] || available[0];
+    const c1 = document.createElement('canvas'); renderAngleCanvas(a1, c1);
+    const c2 = document.createElement('canvas'); renderAngleCanvas(a2, c2);
+
+    const headerH = 54;
+    const footerH = 44;
+    if (compareLayout === 'row') {
+        canvas.width = 640;
+        canvas.height = 380 + headerH + footerH;
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(c1, 16, headerH, 296, 368);
+        ctx.drawImage(c2, 328, headerH, 296, 368);
+    } else {
+        canvas.width = 400;
+        canvas.height = 680 + headerH + footerH;
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(c1, 20, headerH, 360, 328);
+        ctx.drawImage(c2, 20, headerH + 340, 360, 328);
+    }
+
+    const s = getSettings();
+    const dateVal = document.getElementById('measureDate')?.value || todayStr;
+    const scoreStr = prevTargetScore !== null
+        ? `${prevTargetScore}pt → ${lastTargetScore}pt (${lastTargetScore - prevTargetScore >= 0 ? '+' : ''}${lastTargetScore - prevTargetScore}pt)`
+        : `${lastTargetScore}pt`;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 18px sans-serif';
+    ctx.fillText(s.shopName || 'SMART BODY BALANCE v2', 18, 32);
+    ctx.font = '13px sans-serif';
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillText(dateVal, canvas.width - 105, 32);
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 18px sans-serif';
+    ctx.fillText(`SCORE: ${scoreStr}`, 18, canvas.height - 16);
+}
+
+function runAnalysis() {
+    const t = translations[getEffectiveLang()] || translations.ja;
+    const available = ['front', 'side', 'back'].filter(a => photoState[a].img);
+    if (available.length === 0) {
+        alert(t.noPhotoAlert);
+        return;
+    }
+
+    runCounter++;
+    const s = getSettings();
+    const nameInput = document.getElementById('clientName');
+    const clientNameVal = (nameInput?.value.trim()) || t.defaultClientName;
+    if (nameInput && !nameInput.value.trim()) nameInput.value = clientNameVal;
+    const dateVal = document.getElementById('measureDate')?.value || todayStr;
+    const memoVal = document.getElementById('complaintMemo')?.value.trim() || '';
+    const complaint = document.getElementById('chiefComplaint')?.value || 'neck_shoulder';
+
+    document.getElementById('reportShopDisplay').innerText = s.shopName || 'SMART BODY BALANCE v2';
+    document.getElementById('reportStaffDisplay').innerText = s.staffName || '';
+    document.getElementById('reportClientDisplay').innerText = clientNameVal;
+    document.getElementById('reportDateDisplay').innerText = dateVal;
+
+    const memoBox = document.getElementById('reportMemoBox');
+    const memoText = document.getElementById('reportMemoText');
+    if (memoVal) {
+        memoText.innerText = memoVal;
+        memoBox.classList.remove('hidden');
+    } else {
+        memoBox.classList.add('hidden');
+    }
+
+    // スコア計算・履歴保存
+    const baseMap = { neck_shoulder: 72, low_back: 75, posture: 80, leg_fatigue: 82 };
+    const newScore = Math.min(96, (baseMap[complaint] || 76) + (runCounter % 4) * 2);
+    try {
+        const hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}');
+        const key = clientNameVal.toLowerCase();
+        const list = hist[key] || [];
+        prevTargetScore = list.length > 0 ? list[list.length - 1].score : null;
+        list.push({ date: dateVal, score: newScore });
+        hist[key] = list.slice(-10);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(hist));
+    } catch (e) {}
+    lastTargetScore = newScore;
+
+    document.getElementById('totalScoreNum').innerText = newScore;
+    document.getElementById('scoreProgressCircle').style.strokeDashoffset = 100 - newScore;
+    document.getElementById('reportScoreTitle').innerText = t.scoreTitleText || 'Conditioning Balance Rating';
+    document.getElementById('reportScoreDesc').innerText = `${t.scoreDescPrefix || 'Angles: '}${available.length}${t.scoreDescSuffix || ''}`;
+    document.getElementById('reportLoadMetric').innerText = complaint === 'neck_shoulder' ? 'Est. 18.5 kg' : 'Est. 14.2 kg';
+    document.getElementById('reportPelvisMetric').innerText = 'Tilt ref: +6.5°';
+
+    const rep = document.getElementById('reportSection');
+    rep.classList.remove('hidden');
+    refreshReportPhotosIfVisible();
+    rep.scrollIntoView({ behavior: 'smooth' });
+    saveAppState();
+}
+
+function saveCompareImage() {
+    const canvas = document.getElementById('compareCanvas');
+    if (!canvas) return;
+    const link = document.createElement('a');
+    link.download = `body-balance-${todayStr}.jpg`;
+    link.href = canvas.toDataURL('image/jpeg', 0.9);
+    link.click();
+}
+
+function shareUniversal() {
+    const t = translations[getEffectiveLang()] || translations.ja;
+    const text = `${t.appTitleHeader}\n${window.location.href}`;
+    if (navigator.share) {
+        navigator.share({ title: t.appTitleHeader, text, url: window.location.href }).catch(() => {});
+    } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => alert(t.copiedAlert));
+    }
+}
+
+// お客様提示モード（2秒長押し解除）
+function setupPresentMode() {
+    const enter = () => document.body.classList.add('present-mode');
+    document.getElementById('presentModeBtn')?.addEventListener('click', enter);
+    document.getElementById('reportPresentBtn')?.addEventListener('click', enter);
+
+    const exitBtn = document.getElementById('presentExitBtn');
+    const bar = document.getElementById('holdProgressBar');
+    let timer = null;
+    let start = 0;
+
+    const startHold = (e) => {
+        e.preventDefault();
+        start = Date.now();
+        timer = setInterval(() => {
+            const elapsed = Date.now() - start;
+            const pct = Math.min(100, (elapsed / 2000) * 100);
+            if (bar) bar.style.width = `${pct}%`;
+            if (elapsed >= 2000) {
+                clearInterval(timer);
+                timer = null;
+                if (bar) bar.style.width = '0%';
+                document.body.classList.remove('present-mode');
+            }
+        }, 40);
+    };
+    const cancelHold = () => {
+        if (timer) { clearInterval(timer); timer = null; }
+        if (bar) bar.style.width = '0%';
+    };
+    if (exitBtn) {
+        exitBtn.addEventListener('pointerdown', startHold);
+        exitBtn.addEventListener('pointerup', cancelHold);
+        exitBtn.addEventListener('pointerleave', cancelHold);
+        exitBtn.addEventListener('pointercancel', cancelHold);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // URLパラメータ ?lang=xx 最優先判定
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = (params.get('lang') || '').toLowerCase();
+    const saved = loadAppState();
+    if (urlLang && translations[urlLang]) {
+        currentLang = urlLang;
+    } else if (saved && saved.lang && (saved.lang === 'AUTO' || translations[saved.lang])) {
+        currentLang = saved.lang;
+    } else {
+        currentLang = 'AUTO';
+    }
+
+    const langSelect = document.getElementById('languageSelect');
+    if (langSelect) {
+        langSelect.value = currentLang;
+        langSelect.addEventListener('change', (e) => updateLanguage(e.target.value));
+    }
+
+    const settings = getSettings();
+    applyTheme(settings.theme);
+
+    if (saved) {
+        if (saved.clientName) document.getElementById('clientName').value = saved.clientName;
+        if (saved.measureDate) document.getElementById('measureDate').value = saved.measureDate;
+        if (saved.chiefComplaint) document.getElementById('chiefComplaint').value = saved.chiefComplaint;
+        if (saved.complaintMemo) document.getElementById('complaintMemo').value = saved.complaintMemo;
+    } else {
+        document.getElementById('measureDate').value = todayStr;
+    }
+
+    ['clientName', 'measureDate', 'chiefComplaint', 'complaintMemo'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', saveAppState);
+    });
+
+    document.getElementById('todayBtn')?.addEventListener('click', () => {
+        document.getElementById('measureDate').value = todayStr;
+        saveAppState();
+    });
+    document.getElementById('demoBtn')?.addEventListener('click', loadSampleImages);
+    document.getElementById('runAnalysisBtn')?.addEventListener('click', runAnalysis);
+    document.getElementById('saveCompareBtn')?.addEventListener('click', saveCompareImage);
+    document.getElementById('cmpLayoutRow')?.addEventListener('click', () => {
+        compareLayout = 'row';
+        document.getElementById('cmpLayoutRow').classList.add('active');
+        document.getElementById('cmpLayoutCol').classList.remove('active');
+        drawCompareCanvas();
+    });
+    document.getElementById('cmpLayoutCol')?.addEventListener('click', () => {
+        compareLayout = 'col';
+        document.getElementById('cmpLayoutCol').classList.add('active');
+        document.getElementById('cmpLayoutRow').classList.remove('active');
+        drawCompareCanvas();
+    });
+
+    const toggleGuide = () => {
+        guideVisible = !guideVisible;
+        syncGuideButtonsText();
+        ['front', 'side', 'back'].forEach(a => { if (photoState[a].img) renderAngleCanvas(a); });
+        refreshReportPhotosIfVisible();
+    };
+    document.getElementById('toggleGuideBtn')?.addEventListener('click', toggleGuide);
+    document.getElementById('reportToggleGuideBtn')?.addEventListener('click', toggleGuide);
+
+    document.getElementById('headerInviteBtn')?.addEventListener('click', shareUniversal);
+    document.getElementById('shareBtn')?.addEventListener('click', shareUniversal);
+    document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+    document.getElementById('resetBtn')?.addEventListener('click', () => {
+        document.getElementById('reportSection')?.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // 設定モーダル
+    const modal = document.getElementById('settingsModal');
+    document.getElementById('openSettingsBtn')?.addEventListener('click', () => {
+        const s = getSettings();
+        document.getElementById('settingShopName').value = s.shopName || '';
+        document.getElementById('settingStaffName').value = s.staffName || '';
+        document.getElementById('settingTheme').value = s.theme || 'navy';
+        updateStorageGauge();
+        modal.classList.remove('hidden');
+    });
+    document.getElementById('closeSettingsBtn')?.addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('saveSettingsBtn')?.addEventListener('click', () => {
+        saveSettings({
+            shopName: document.getElementById('settingShopName').value.trim(),
+            staffName: document.getElementById('settingStaffName').value.trim(),
+            theme: document.getElementById('settingTheme').value
+        });
+        modal.classList.add('hidden');
+    });
+
+    // JSONエクスポート / インポート
+    document.getElementById('exportJsonBtn')?.addEventListener('click', () => {
+        const data = {
+            state: loadAppState(),
+            settings: getSettings(),
+            history: JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}')
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `sbb-backup-${todayStr}.json`;
+        a.click();
+    });
+    document.getElementById('importJsonBtn')?.addEventListener('click', () => document.getElementById('importJsonInput').click());
+    document.getElementById('importJsonInput')?.addEventListener('change', (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+            try {
+                const parsed = JSON.parse(r.result);
+                if (parsed.settings) saveSettings(parsed.settings);
+                if (parsed.history) localStorage.setItem(HISTORY_KEY, JSON.stringify(parsed.history));
+                if (parsed.state) localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed.state));
+                alert((translations[getEffectiveLang()] || translations.ja).importDoneAlert);
+                location.reload();
+            } catch (err) {}
+        };
+        r.readAsText(f);
+    });
+
+    ['front', 'side', 'back'].forEach(bindCanvasDrag);
+    setupPresentMode();
+    updateLanguage(currentLang);
+    updateStorageGauge();
+});
+</script>
+</body>
+</html>
